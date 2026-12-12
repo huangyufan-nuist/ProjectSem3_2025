@@ -1,0 +1,39 @@
+# ProjectSem3_2025
+
+Raspberry Pi based soil moisture and humidity trend modeling and prediction,
+managed with a single two-week Scrum sprint.
+
+## Structure
+
+- `src/collect_sensor.py` reads the FC-28 soil moisture sensor on the Pi and logs CSV.
+- `src/prepare_dataset.py` builds a unified CSV from local collection, a public UCI dataset, or simulated data.
+- `src/preprocess.py` applies median and moving-average denoising and min-max normalization.
+- `src/analyze.py` computes descriptive statistics and draws time-series plots.
+- `src/model_regression.py` builds a direct multi-output linear regression forecast.
+- `src/model_lstm.py` builds a lightweight LSTM forecast.
+- `src/evaluate.py` compares both models with MAE, RMSE and R2.
+- `docs/burndown.xlsx` holds the product backlog, sprint backlog and burndown chart.
+- `docs/figures/` stores generated plots used in the report.
+
+## Setup
+
+```
+pip install -r requirements.txt
+```
+
+## Run the pipeline
+
+```
+python src/prepare_dataset.py --source simulated
+python src/preprocess.py
+python src/analyze.py
+python src/model_regression.py
+python src/model_lstm.py
+python src/evaluate.py
+```
+
+Use `--source local --file <csv>` for collected data and `--source uci` for the public dataset.
+
+## Scope
+
+The report, commit history and demo video link are collected in `docs/`.

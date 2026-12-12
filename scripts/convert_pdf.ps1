@@ -1,0 +1,24 @@
+param(
+    [string]$Docx = "$PSScriptRoot\..\docs\report.docx",
+    [string]$Pdf = "$PSScriptRoot\..\docs\report.pdf"
+)
+
+$docxResolved = (Resolve-Path $Docx).Path
+$pdfResolved = [System.IO.Path]::GetFullPath($Pdf)
+
+$word = New-Object -ComObject Word.Application
+$word.Visible = $false
+$word.DisplayAlerts = 0
+
+try {
+    $doc = $word.Documents.Open($docxResolved)
+    foreach ($toc in $doc.TablesOfContents) { $toc.Update() }
+    $doc.Fields.Update() | Out-Null
+    $doc.SaveAs([ref]$pdfResolved, [ref]17)
+    $doc.Close($false)
+    Write-Host "PDF saved: $pdfResolved"
+}
+finally {
+    $word.Quit()
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($word) | Out-Null
+}

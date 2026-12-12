@@ -1,0 +1,12 @@
+{
+  "min": {
+    "temperature_c": 17.8082,
+    "humidity_pct": 45.805,
+    "soil_moisture_pct": 17.0371
+  },
+  "max": {
+    "temperature_c": 26.0639,
+    "humidity_pct": 70.3301,
+    "soil_moisture_pct": 78.357
+  }
+}
