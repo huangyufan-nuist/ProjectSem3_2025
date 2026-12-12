@@ -263,7 +263,7 @@ def main() -> None:
 
     heading(doc, "3 HARDWARE AND CIRCUIT CONNECTION")
     heading(doc, "3.1 Overview of System Hardware", level=1)
-    body(doc, "The system uses a Raspberry Pi 5 with 2 GB RAM as the main controller. Peripherals include a 7 inch HDMI display, a wired keyboard and mouse, a microSD card and a power supply. The sensing part is an FC-28 soil moisture probe. Supporting components are an active buzzer, a pushbutton, two LEDs, resistors, jumper wires and a breadboard.")
+    body(doc, "The system uses a Raspberry Pi 5 with 2 GB RAM as the main controller. Peripherals include a 7 inch HDMI display, a wired keyboard and mouse, a microSD card and a power supply. The sensing part is an FC-28 soil moisture probe placed in a potted plant. Supporting components are an active buzzer, a pushbutton, two LEDs, resistors, jumper wires and a breadboard.")
     heading(doc, "3.2 Soil Moisture Sensor Description", level=1)
     body(doc, "The FC-28 probe contains two parallel metal electrodes. Soil water changes the resistance between the electrodes, and the module converts this change into an output level. The module provides an analog output and a digital output. The digital output switches when the onboard potentiometer threshold is crossed. The analog output requires an analog to digital converter, which was not available for this project, so the digital level was used for threshold detection.")
     heading(doc, "3.3 Circuit Connection", level=1)
