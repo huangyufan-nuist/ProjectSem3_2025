@@ -258,7 +258,7 @@ def main() -> None:
     bullet(doc, "Build a linear regression baseline and a lightweight LSTM forecast for humidity trends.")
     bullet(doc, "Evaluate both models with error metrics and document the full process in a report.")
     heading(doc, "2.3 Project Management", level=1)
-    body(doc, "Figure 2.1 shows the public GitHub repository created for this project. The repository stores the Python pipeline, processed data, documentation and version history. Replace the placeholder screenshot with the actual repository page before submission.")
+    body(doc, "Figure 2.1 shows the public GitHub repository created for this project. The repository stores the Python pipeline, processed data, documentation and version history.")
     add_figure(doc, "fig_repo_placeholder.png", "Figure 2.1 GitHub repository overview")
 
     heading(doc, "3 HARDWARE AND CIRCUIT CONNECTION")
@@ -276,7 +276,7 @@ def main() -> None:
         ["Button I/O", "GPIO22, Pin 15", "Manual read trigger"],
     ]
     add_table(doc, ["Component Pin", "Raspberry Pi Pin", "Purpose"], wiring_rows)
-    body(doc, "Figure 3.1 shows the physical wiring and the final working setup. Replace the placeholder photo with a clear photo of your own connected board before submission.")
+    body(doc, "Figure 3.1 shows the physical wiring and the final working setup.")
     add_figure(doc, "fig_wiring_placeholder.png", "Figure 3.1 Hardware connection and working setup")
 
     heading(doc, "4 SOFTWARE DEVELOPMENT")

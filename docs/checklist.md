@@ -16,15 +16,11 @@
 
 ## 第二组 建立 GitHub 仓库
 
-3. 登录 GitHub，新建远程仓库，仓库名必须是 ProjectSem3_2025。选空仓库，不要勾选自动生成 README，不要选 license。
-4. 在项目根目录打开 PowerShell，执行以下命令。
+3. 本地仓库已经初始化完成，main 分支已有一次初始提交。你只需要在 GitHub 新建远程仓库。登录 GitHub，新建远程仓库，仓库名必须是 ProjectSem3_2025。选空仓库，不要勾选自动生成 README，不要选 license。
+4. 在项目根目录打开 PowerShell，执行以下命令把本地仓库关联到远程并推送。
 
 ```
 cd C:\Users\hyfgg\Desktop\学期大作业\ProjectSem3_2025
-git init
-git add .
-git commit -m "Initial commit: sensor pipeline, burndown workbook and draft report"
-git branch -M main
 git remote add origin https://github.com/你的账号/ProjectSem3_2025.git
 git push -u origin main
 ```
