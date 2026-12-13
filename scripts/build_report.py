@@ -154,6 +154,11 @@ def set_borders(table) -> None:
     tbl.tblPr.append(borders)
 
 
+def _no_row_split(row) -> None:
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:cantSplit"))
+
+
 def add_table(doc: Document, headers: list[str], rows: list[list[str]]) -> None:
     table = doc.add_table(rows=1, cols=len(headers))
     set_borders(table)
@@ -164,6 +169,7 @@ def add_table(doc: Document, headers: list[str], rows: list[list[str]]) -> None:
             run.bold = True
             run.font.name = "Arial"
             run.font.size = Pt(10)
+    _no_row_split(table.rows[0])
     for row in rows:
         cells = table.add_row().cells
         for i, value in enumerate(row):
@@ -171,6 +177,7 @@ def add_table(doc: Document, headers: list[str], rows: list[list[str]]) -> None:
             for run in cells[i].paragraphs[0].runs:
                 run.font.name = "Arial"
                 run.font.size = Pt(10)
+        _no_row_split(table.rows[-1])
 
 
 def add_figure(doc: Document, filename: str, caption: str) -> None:
@@ -335,7 +342,7 @@ def main() -> None:
     heading(doc, "4 SOFTWARE DEVELOPMENT")
     heading(doc, "4.1 Data Collection", level=1)
     body(doc, "The collection script is configured to read the sensor digital level every 30 minutes and append a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. The final temperature and relative humidity series were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. The dataset is Candanedo, L. 2017, Appliances Energy Prediction, UCI Machine Learning Repository, DOI 10.24432/C5VC8G. The supporting paper is Candanedo, Feldheim and Deramaix 2017, Energy and Buildings volume 140. It records indoor household conditions and is not a direct plant microclimate measurement. The soil moisture series is a generated gradual drying curve.")
-    body(doc, "The forecast target is temperature_c. Humidity showed unstable test-window variance and a weak negative baseline R2 in early checks, so temperature was retained as the prediction target. Humidity and soil moisture remain input features.")
+    body(doc, "The forecast target is temperature_c. Humidity showed unstable test-window variance and a negative baseline R2 in early checks, so temperature was retained as the prediction target. Humidity and soil moisture remain input features.")
     heading(doc, "4.2 Data Preprocessing", level=1)
     body(doc, "The pipeline fills any missing values by time interpolation. The final mixed series has no missing values. Two denoising methods were applied. A median filter removes isolated spikes, and a moving average smooths the remaining short term fluctuation. Each numeric column was then scaled to the zero to one range with min-max normalization.")
     heading(doc, "4.3 Descriptive Analysis", level=1)

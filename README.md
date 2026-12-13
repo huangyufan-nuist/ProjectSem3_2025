@@ -1,7 +1,7 @@
 # ProjectSem3_2025
 
 Raspberry Pi based soil moisture monitoring and temperature trend prediction,
-managed with a single sprint of ten working days.
+managed with a single two-week sprint of ten working days.
 
 ## Structure
 
