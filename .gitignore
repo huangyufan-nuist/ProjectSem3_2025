@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 .vscode/
+
+# Large raw downloads and on-device collection
+data/raw/energydata_complete.csv
+data/raw/uci.zip
+data/raw/pi_collected.csv

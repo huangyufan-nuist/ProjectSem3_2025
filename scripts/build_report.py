@@ -203,10 +203,10 @@ def main() -> None:
     doc.add_page_break()
 
     heading(doc, "1 THE AGILE PROCESS")
-    body(doc, "This project adopted Scrum, an Agile framework, to develop a humidity trend modeling and prediction system based on a Raspberry Pi and Python. Scrum provided a single time-boxed sprint, clear roles, backlog artifacts and a burndown chart. The work covered device setup, sensor data preparation, analysis, two prediction models and final documentation.")
+    body(doc, "This project adopted Scrum, an Agile framework, to develop a temperature and moisture trend modeling and prediction system based on a Raspberry Pi and Python. Scrum provided a single time-boxed sprint, clear roles, backlog artifacts and a burndown chart. The work covered device setup, sensor data preparation, analysis, two prediction models and final documentation.")
 
     heading(doc, "1.1 Sprint Plan", level=1)
-    body(doc, "The project was planned as one two-week sprint with ten working days. The sprint goal was to build the sensor data pipeline and deliver humidity trend forecasts together with a documented report. In this solo project, the Product Owner, Scrum Master and Developer roles were handled by the same student.")
+    body(doc, "The project was planned as one two-week sprint with ten working days. The sprint goal was to build the sensor data pipeline and deliver temperature trend forecasts together with a documented report. In this solo project, the Product Owner, Scrum Master and Developer roles were handled by the same student.")
 
     heading(doc, "1.2 Product Backlog", level=1)
     body(doc, "Requirements were written as user stories in the form As a role, I want a capability, so that a value is achieved. Table 1.1 lists the product backlog with story points and responsible role.")
@@ -255,7 +255,7 @@ def main() -> None:
     bullet(doc, "Set up a Raspberry Pi device with keyboard, mouse, display and soil moisture sensor.")
     bullet(doc, "Collect temperature, humidity and soil moisture readings, or use a public dataset when collection is not feasible.")
     bullet(doc, "Apply denoising and normalization before modeling.")
-    bullet(doc, "Build a linear regression baseline and a lightweight LSTM forecast for humidity trends.")
+    bullet(doc, "Build a linear regression baseline and a lightweight LSTM forecast for temperature trends.")
     bullet(doc, "Evaluate both models with error metrics and document the full process in a report.")
     heading(doc, "2.3 Project Management", level=1)
     body(doc, "Figure 2.1 shows the public GitHub repository created for this project. The repository stores the Python pipeline, processed data, documentation and version history.")
@@ -281,7 +281,7 @@ def main() -> None:
 
     heading(doc, "4 SOFTWARE DEVELOPMENT")
     heading(doc, "4.1 Data Collection", level=1)
-    body(doc, "The Raspberry Pi collection script reads the sensor digital level and button state, then appends a timestamped row to a CSV file. Readings are taken every 30 minutes. The assignment asks for at least two days of readings without watering. When hardware collection is not feasible, the pipeline can load a public temperature and humidity dataset or run a simulated series for pipeline testing. The actual source used in this submission must be stated clearly in the final report.")
+    body(doc, "The Raspberry Pi script reads the sensor digital level and button state every 30 minutes and appends a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. Temperature and relative humidity were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. The soil moisture series is a generated gradual drying curve.")
     heading(doc, "4.2 Data Preprocessing", level=1)
     body(doc, "Missing values were filled by time interpolation. Two denoising methods were applied. A median filter removes isolated spikes, and a moving average smooths the remaining short term fluctuation. Each numeric column was then scaled to the zero to one range with min-max normalization.")
     heading(doc, "4.3 Descriptive Analysis", level=1)
@@ -300,12 +300,12 @@ def main() -> None:
 
     heading(doc, "4.4 Linear Regression Model", level=1)
     body(doc, "A direct multi-output linear regression model was used as the baseline. The input was a sequence of the last 24 samples, and the output covered the next 24 steps, which equals a 12 hour forecast at a 30 minute sampling interval. The model was trained on the earlier portion of the series and tested on the later portion.")
-    add_figure(doc, "fig_regression.png", "Figure 4.4 Linear regression 12-hour forecast")
+    add_figure(doc, "fig_regression.png", "Figure 4.4 Linear regression 12-hour temperature forecast")
 
     heading(doc, "4.5 LSTM Model", level=1)
     body(doc, "A lightweight LSTM network was used to capture periodic sequence patterns. The network contains one LSTM layer with 16 units and one dense output layer. The same 24 sample input window and 24 step forecast horizon were used. Figure 4.5 shows the training and validation loss, and Figure 4.6 shows the LSTM forecast.")
     add_figure(doc, "fig_lstm_loss.png", "Figure 4.5 LSTM training curve")
-    add_figure(doc, "fig_lstm.png", "Figure 4.6 LSTM 12-hour forecast")
+    add_figure(doc, "fig_lstm.png", "Figure 4.6 LSTM 12-hour temperature forecast")
 
     heading(doc, "4.6 Model Evaluation", level=1)
     body(doc, "Models were evaluated with mean absolute error, root mean square error and R2 on the held out test window. Table 4.2 lists the metrics, and Figure 4.7 compares both forecasts against the ground truth on the last test window.")
@@ -315,11 +315,12 @@ def main() -> None:
     ]
     add_table(doc, ["Model", "MAE", "RMSE", "R2"], metric_rows)
     add_figure(doc, "fig_model_comparison.png", "Figure 4.7 Model comparison on the last test window")
-    body(doc, "On the current smooth series, the linear regression baseline has slightly lower error than the LSTM. The LSTM retains the ability to model recurrent periodic patterns, but its advantage would become clearer with a longer and more variable real world dataset.")
+    body(doc, "The LSTM reaches a lower RMSE and a higher R2 than the regression baseline, while the regression has a slightly lower MAE. The LSTM captures the daily periodic fluctuation, and both models would benefit from a longer and more variable real world dataset.")
 
     heading(doc, "4.7 Challenges and Potential Improvements", level=1)
     bullet(doc, "The soil sensor was shared with another student, so fixed hardware testing time was limited.")
     bullet(doc, "No analog to digital converter was available, which restricted the sensor to digital threshold output.")
+    bullet(doc, "The device loses power at night, so long continuous readings could not be collected on site.")
     bullet(doc, "The current series is short, and a small LSTM can overfit when data is limited.")
     bullet(doc, "Future work could collect analog moisture values over several days, add outdoor temperature and humidity features, tune model hyperparameters, and connect an automatic watering actuator.")
 

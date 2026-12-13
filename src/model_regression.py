@@ -1,9 +1,9 @@
-"""Direct multi-output linear regression for humidity forecast."""
+"""Direct multi-output linear regression for temperature forecast."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import Ridge
 
 from config import FIGURES, TARGET
 from dataset import build_samples, time_split, load_frames, target_scaler, inverse_target
@@ -17,7 +17,7 @@ def main() -> None:
     X_train_f = X_train.reshape(len(X_train), -1)
     X_test_f = X_test.reshape(len(X_test), -1)
 
-    model = LinearRegression()
+    model = Ridge(alpha=1.0)
     model.fit(X_train_f, Y_train)
     pred = model.predict(X_test_f)
 
@@ -38,8 +38,8 @@ def main() -> None:
     plt.plot(y_true[sample], label="ground truth")
     plt.plot(y_pred[sample], label="linear regression")
     plt.xlabel("Forecast step")
-    plt.ylabel("Humidity (%)")
-    plt.title("Linear regression 12-hour forecast")
+    plt.ylabel("Temperature (°C)")
+    plt.title("Linear regression 12-hour temperature forecast")
     plt.legend()
     plt.tight_layout()
     plt.savefig(FIGURES / "fig_regression.png", dpi=150)

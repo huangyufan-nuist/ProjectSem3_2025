@@ -1,4 +1,4 @@
-"""Lightweight LSTM for periodic humidity prediction."""
+"""Lightweight LSTM for periodic temperature prediction."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -59,8 +59,8 @@ def main() -> None:
     plt.plot(y_true[sample], label="ground truth")
     plt.plot(y_pred[sample], label="LSTM")
     plt.xlabel("Forecast step")
-    plt.ylabel("Humidity (%)")
-    plt.title("LSTM 12-hour forecast")
+    plt.ylabel("Temperature (°C)")
+    plt.title("LSTM 12-hour temperature forecast")
     plt.legend()
     plt.tight_layout()
     plt.savefig(FIGURES / "fig_lstm.png", dpi=150)

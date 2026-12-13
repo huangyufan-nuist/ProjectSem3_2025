@@ -48,7 +48,7 @@ def main() -> None:
     plt.plot(reg["y_pred"][sample], label="linear regression")
     plt.plot(lstm["y_pred"][sample], label="LSTM")
     plt.xlabel("Forecast step")
-    plt.ylabel("Humidity (%)")
+    plt.ylabel("Temperature (°C)")
     plt.title("Model comparison on the last test window")
     plt.legend()
     plt.tight_layout()

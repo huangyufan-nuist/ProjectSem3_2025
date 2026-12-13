@@ -2,6 +2,14 @@
 
 下面每一条都需要你本人完成。我已经把代码，Excel 燃尽簿，报告初稿和管线全部搭好。你按顺序做完即可。带星号的项目不完成会直接影响提交。
 
+## 第零组 硬件与账号准备
+
+0. 准备一盆普通植物，带泥土的盆栽即可，多肉或绿植都行。探针要插进泥土里测土壤湿度。报告实物截图和演示视频里最好出现这盆植物。一时没有真植物，可以先用一杯潮湿泥土过渡，但不建议长期这样交作业。
+1. 准备好 GitHub 账号，后面要建远程仓库 ProjectSem3_2025 并推送代码。
+2. 准备好 B 站账号，演示视频最后上传到 Bilibili。
+3. 准备好学校或常用邮箱，报告封面 Email 一栏要填。
+4. 准备手机或电脑摄像头，后面拍接线实物照和演示视频。
+
 ## 第一组 确认个人信息
 
 1. 准备好以下信息，填进报告封面。
@@ -28,31 +36,33 @@ git push -u origin main
 5. 第一次 push 会弹出 GitHub 登录授权。按提示完成认证。
 6. 打开远程仓库页面，复制浏览器地址栏完整 URL，填进报告封面 GitHub URL 一栏。
 
+## 第二组半 上电单次测试
+
+7. 接线已复核无误。上电后打开终端，单次采一次数。
+
+```
+cd ~/ProjectSem3_2025
+python src/collect_sensor.py --once
+```
+
+读数随探针干湿变化则接线正常。把探针捏干或沾水，对照蓝色电位器调到合适阈值。树莓派只做这次通电演示，不跑长期两天采集。
+
 ## 第三组 替换报告占位图
 
 7. 仓库页面截图。包含目录结构和文件列表，保存为 docs/figures/fig_repo_placeholder.png，直接覆盖现有占位图。
 8. 树莓派接线实物照片。探针插入盆栽，面包板线序清楚，光线充足，保存为 docs/figures/fig_wiring_placeholder.png，覆盖占位图。
 9. 如果后面改了代码或图表，重新跑管线和报告生成命令，保证附录 B 源码和仓库里的代码一致。
 
-## 第四组 确定数据源并重跑结果
+## 第四组 数据源定案并重跑结果
 
-10. 三选一确定最终数据源。
-    - 真实采集。树莓派跑 collect_sensor.py 至少两天，CSV 带回电脑。
-    - 公开数据集。用 UCI 数据源，脚本已接好。
-    - 模拟数据。只能兜底，报告必须写明 simulated data。
-11. 如果用本地采集 CSV，执行。
+10. 数据源已定。夜间断电无法长期采集，不跑树莓派两天采集。温度和相对湿度取 UCI 公开数据集，土壤湿度连续值由脚本生成干燥曲线。
+11. 准备混合数据，执行。
 
 ```
-python src/prepare_dataset.py --source local --file data/raw/你的采集文件.csv
+python src/prepare_dataset.py --source mixed
 ```
 
-12. 如果用 UCI 公开数据集，执行。
-
-```
-python src/prepare_dataset.py --source uci
-```
-
-13. 重跑完整管线。
+12. 重跑完整管线。
 
 ```
 python src/preprocess.py
@@ -62,8 +72,8 @@ python src/model_lstm.py
 python src/evaluate.py
 ```
 
-14. 打开 data/processed/model_metrics.csv 和 descriptive_stats.csv，核对数字。报告表格会自动读取这些结果。
-15. 检查报告 4.1 节措辞，确保写的数据源和你实际用的一致。
+13. 打开 data/processed/model_metrics.csv 和 descriptive_stats.csv，核对数字。报告表格会自动读取这些结果。
+14. 检查报告 4.1 节措辞，温度湿度写明来自 public dataset，土壤湿度写明 generated 或 simulated。不能写成树莓派实物采集。
 
 ## 第五组 记录提交历史
 
@@ -103,5 +113,3 @@ powershell -ExecutionPolicy Bypass -File scripts/convert_pdf.ps1
 ## 待你确认的问题
 
 24. Lab.docx 和 Quiz.docx 是否需要随报告一起提交，材料里没有写明，见到老师或助教时确认。
-25. 传感器盒里那块 MH-Sensor-Series 蓝色小板型号不明。补拍正反面清晰特写，确认是不是温湿度模块。如果是，可以把温湿度采集补进 collect_sensor.py。
-26. SETU ID 你手头没有记录，需要查学院系统或通知。
