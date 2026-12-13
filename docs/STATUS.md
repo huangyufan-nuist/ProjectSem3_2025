@@ -5,8 +5,8 @@
 ## 基本信息
 
 - 项目名 Raspberry Pi Plant Moisture Sensor Prediction。
-- 学生 黄宇帆，NUIST ID 与 SETU ID 均为 20119455，邮箱待补。
-- 远程仓库名 ProjectSem3_2025，本地已在 main 分支初始化并提交三次。
+- 学生 黄宇帆（Huang Yufan），NUIST ID 与 SETU ID 均为 20119455，学校邮箱 202583890010@nuist.edu.cn，封面 Email 填这个。
+- GitHub 账号 huangyufan-nuist（绑学校账号，弃用旧号 huang-723）。远程仓库 https://github.com/huangyufan-nuist/ProjectSem3_2025 。本地 main 分支已提交五次，最新 d9b00a7。旧凭据存的是 huang-723，推送新号时需在弹出的登录窗口授权 huangyufan-nuist，gh CLI 未安装。
 
 ## 已完成
 
@@ -50,9 +50,9 @@
 ## 待办顺序
 
 1. 上电读 GPIO17 单次电平，已通过，干 False 湿 True。
-2. 准备一盆盆栽，探针插入泥土，拍接线与盆栽实物照。树莓派不跑长期采集。两段干湿对比视频已拍，留作演示素材。
-3. GitHub 建远程仓库，push，截图替换 fig_repo_placeholder.png。
-4. 拍接线与盆栽实物照，替换 fig_wiring_placeholder.png。
+2. 盆栽拍照与素材归档，已完成。素材目录 C:\Users\hyfgg\Desktop\学期大作业\图片视频素材，两段对比视频加六张实拍图。用户决定不补整机全貌照，保留排针特写图，后续在图上标注针脚对应关系。
+3. GitHub 建远程仓库，push，截图替换 fig_repo_placeholder.png。进行中。
+4. 接线实物照替换 fig_wiring_placeholder.png，用排针特写加标注图。
 5. 填封面 Name、Email、GitHub URL、视频 URL、日期。
 6. 录 10 分钟以内演示视频传 Bilibili，链接回填封面。两段对比视频可剪入。
 7. 最后一次提交后执行 git log --oneline，贴进 Appendix A。
