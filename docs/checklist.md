@@ -112,6 +112,6 @@ powershell -ExecutionPolicy Bypass -File scripts/convert_pdf.ps1
     - GitHub URL 和视频 URL 可点击。
 23. 如果改了 docx 手动内容，必须再跑一次转换脚本，目录和链接才会更新进 PDF。
 
-## 待你确认的问题
+## 已确认事项
 
-24. Lab.docx 和 Quiz.docx 是否需要随报告一起提交，材料里没有写明，见到老师或助教时确认。
+24. Lab.docx 和 Quiz.docx 已确认随报告一起提交，答案已补全并存入 docs 目录。

@@ -13,6 +13,7 @@ managed with a single two-week Scrum sprint.
 - `src/model_lstm.py` builds a lightweight LSTM forecast.
 - `src/evaluate.py` compares both models with MAE, RMSE and R2.
 - `docs/burndown.xlsx` holds the product backlog, sprint backlog and burndown chart.
+- `docs/Lab.docx` and `docs/Quiz.docx` hold the completed Agile class exercises.
 - `docs/figures/` stores generated plots used in the report.
 
 ## Setup
