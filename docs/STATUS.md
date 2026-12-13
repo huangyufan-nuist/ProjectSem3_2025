@@ -58,7 +58,7 @@
 - 演示视频已传 B 站，成片 图片视频素材\ProjectSem3_2025_Demo_final_sub.mp4，6 分 16 秒，1920x1080，h264 + aac，英文旁白配英文字幕。无字幕版 ProjectSem3_2025_Demo_final.mp4。
 - 视频编排 scripts/build_final_video.py，字幕 scripts/build_subtitles.py（faster-whisper small，CPU int8，SRT 在 docs/video_build，gitignore），报告截图 scripts/build_report_shots.py，静态表图 scripts/build_still_frames.py。
 - Appendix A 由 build_report.py 自动读取 git log --oneline 写入。
-- 代码审查修复：collect_sensor.py --dry-level 默认 0（state 0 dry 1 wet）；prepare_dataset.py load_local 把 soil_digital 映射 20/80，button_pressed 丢弃；requirements.txt 分电脑侧与 Pi 侧，Pi 只装 gpiozero。最终建模走 mixed，local 仅保留入口。
+- 代码审查修复：collect_sensor.py --dry-level 默认 0（state 0 dry 1 wet）；prepare_dataset.py load_local 把 soil_digital 映射 20/80，button_pressed 丢弃；依赖拆 requirements.txt 电脑侧与 requirements-pi.txt 树莓派侧，Pi 侧只装 gpiozero。最终建模走 mixed，local 仅保留入口。
 - 中文内部图 desk_labeled.jpg、pin_diagram.png、wiring_guide.png、pinout_marked.jpg 不进报告，已移出 git 跟踪并加入 .gitignore。
 
 ## 仍待确认
@@ -83,6 +83,14 @@
 - evaluate.py 新增 persistence 朴素基线，模型输出键 ridge_regression / persistence / lstm。复算：persistence MAE 0.910 RMSE 1.277 R2 0.438，ridge 0.967 1.426 0.299，lstm 1.022 1.273 0.441。报告结论收紧为 LSTM 仅在 RMSE/R2 微弱接近基线，Ridge 低于基线，现有数据不足以证明学到日周期。
 - 报告补五张实物照片（板照、接线全景、终端干湿电平、干态盆栽、湿态浇水），编号 Figure 3.1 至 3.6。
 - 模型正名 Ridge Regression（L2，alpha 1.0）；预测目标统一为 temperature_c，湿度与土壤湿度仅作输入特征；用户故事补全 As a / I want / so that 句式。
-- 依赖分层：电脑侧、可选构建侧、Pi 侧；tensorflow 与 gpiozero 加平台标记；requirements 补 pymupdf、faster-whisper、Pillow、python-docx。
-- PDF 由 scripts/add_pdf_page_numbers.py 用 PyMuPDF 静态绘制页码；convert_pdf.ps1 更新目录域后回写 docx。
+- 依赖拆 requirements.txt 电脑侧与 requirements-pi.txt 树莓派侧；电脑侧不按系统排除 Linux，Pi 侧只装 gpiozero；补 pymupdf、faster-whisper、Pillow、python-docx。
+- PDF 页码只由 scripts/add_pdf_page_numbers.py 用 PyMuPDF 静态绘制，Word 页脚域已移除，封面不编号；convert_pdf.ps1 更新目录域后回写 docx。
 - 保留不改：演示视频不重录不改字幕；封面标题沿用模板原题；仓库名保留 ProjectSem3_2025；土壤湿度连续值为脚本生成曲线，温湿度取自 UCI 公开数据集，报告已如实标注。
+
+## 三轮核查修订（2026-12-13）
+
+- 页码去重：移除转换脚本与报告生成器里的 Word PAGE 域，避免与 PyMuPDF 静态页码重叠；封面无编号，2 至 37 页各一个。
+- 表 1.2 表头加 Actual Hours (retrospective estimate)，1.3 补 finalization 复核估算说明；actual 工时在 US-03/08 减 1、US-04/09 加 1，合计仍 42。
+- UCI 题录分开引用：数据集 Candanedo 2017 DOI 10.24432/C5VC8G，论文 Candanedo/Feldheim/Deramaix 2017 Energy and Buildings 140；作者 Deramaix 拼写已修正。
+- Quiz 2 按 Sommerville 五原则重映射：A People not process，B Incremental delivery，C Maintain simplicity，D Embrace change。
+- 1.1 措辞补回 two-week sprint，十个工作日 07 至 18 Dec。
