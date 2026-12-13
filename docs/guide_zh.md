@@ -58,11 +58,11 @@ FC-28 有两种输出。DO 是数字输出，湿度低于或高于阈值时输�
 
 - README.md 项目说明。
 - requirements.txt Python 依赖清单。
-- data/DATA_SOURCE.md 三种数据源说明。
+- data/DATA_SOURCE.md 四种数据源说明。
 - data/raw/sensor_data.csv 当前 mixed 数据，672 行，14 天，30 分钟间隔。
 - data/processed 目录放清洗后数据，归一化数据，统计结果，指标结果和 scaler 参数。
 - src/config.py 所有路径和超参数常量。
-- src/prepare_dataset.py 数据入口，支持 simulated，local，uci 三种来源。
+- src/prepare_dataset.py 数据入口，支持 mixed，simulated，local，uci 四种来源。
 - src/preprocess.py 插值，去噪，归一化。
 - src/analyze.py 描述统计和三张图。
 - src/dataset.py 滑动窗口构造，时间分割，反归一化。
@@ -194,7 +194,7 @@ UCI 压缩包本机下载较慢，超时可以手动下载解压后改本地路�
 
 问 燃尽图必须两个版本吗。答 作业要求单一两周 sprint，只做一条 Sprint Backlog 和一张燃尽图。结构模板里的 Sprint 2 仅供参考，可以不沿用。
 
-问 R2 很高是不是代表模型很好。答 模拟数据周期规律强，指标好看不代表真实场景同样表现。报告措辞保持谨慎，真实数据跑完后指标可能下降，这是正常现象。
+问 R2 很高是不是代表模型很好。答 当前温湿度来自公开数据集，土壤湿度是生成曲线，序列偏短且规律较强，指标好看不代表真实场景同样表现。报告措辞保持谨慎，接入更长的真实数据后指标可能下降，这是正常现象。
 
 问 模型过拟合怎么判断。答 训练损失持续下降而验证损失回升就是过拟合。当前 LSTM 30 epochs，数据量有限时可以减少层数和单元数，或加入 dropout。这些改进写进报告的 Challenges and improvements 部分。
 

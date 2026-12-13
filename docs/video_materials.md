@@ -14,7 +14,7 @@
 | 微信图片_20261213150047_42_14.jpg | Dry pot, weak green LED | 3 Dry versus wet |
 | 微信图片_20261213150048_43_14.jpg | Watering probe, green LED on | 3 Dry versus wet |
 | 干燥状态.mp4 | Dry state clip | 3 Dry versus wet |
-| 231cde18a725c3e8d43a761f90d88d65.mp4 | Wet state clip, rename to 湿润状态.mp4 | 3 Dry versus wet |
+| 湿润状态.mp4 | Wet state clip | 3 Dry versus wet |
 
 仓库图表目录：`docs\figures`
 
@@ -60,7 +60,7 @@ The terminal False/True shot already exists, so you do not need to re-record the
 
 ## 4. How to record the voice-over
 
-The current machine has no ffmpeg and the cloud video tools do not assemble a multi clip timeline, so a no narration rough cut cannot be rendered here. Use Jianying or another desktop editor instead.
+The final video is assembled locally by `scripts/build_final_video.py` with ffmpeg, aligned to the ten narration tracks in the audio folder, and subtitles are burned from `docs/video_build/subtitles.srt`.
 
 1. Import all clips and figures in the order in section 3.
 2. Set each static figure to stay long enough for its narration point.

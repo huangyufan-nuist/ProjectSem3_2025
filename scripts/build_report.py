@@ -324,8 +324,8 @@ def main() -> None:
         ["Sensor DO", "GPIO17, Pin 11", "Digital moisture level"],
     ]
     add_table(doc, ["Component Pin", "Raspberry Pi Pin", "Purpose"], wiring_rows)
-    body(doc, "Figure 3.1 shows the physical wiring and the final working setup.")
-    add_figure(doc, "fig_wiring_placeholder.png", "Figure 3.1 Hardware connection and working setup")
+    body(doc, "Figure 3.1 shows the wiring between the sensor and the Raspberry Pi GPIO header.")
+    add_figure(doc, "fig_wiring_placeholder.png", "Figure 3.1 Sensor to Raspberry Pi wiring diagram")
 
     heading(doc, "4 SOFTWARE DEVELOPMENT")
     heading(doc, "4.1 Data Collection", level=1)
