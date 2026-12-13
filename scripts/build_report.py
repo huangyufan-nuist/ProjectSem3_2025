@@ -28,7 +28,7 @@ PLACEHOLDERS = {
 }
 
 COVER_DATE = "18 / 12 / 2026"
-COVER_PERIOD = "Project Period: 04 Dec 2026 to 08 Dec 2026"
+COVER_PERIOD = "Project Period: 04 Dec 2026 to 18 Dec 2026"
 
 STATS_LABELS = {
     "temperature_c": "Temperature (C)",
