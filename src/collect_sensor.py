@@ -28,6 +28,7 @@ def init_pins():
 
 
 def log_row(writer, sensor, button, buzzer, dry_level: int) -> None:
+    # state 0 = dry, 1 = wet after calibration
     state = 1 if sensor.is_pressed else 0
     pressed = 1 if button.is_pressed else 0
     writer.writerow([datetime.now().isoformat(timespec="seconds"), state, pressed])
@@ -41,7 +42,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--interval-min", type=int, default=30)
     parser.add_argument("--once", action="store_true")
-    parser.add_argument("--dry-level", type=int, default=1,
+    parser.add_argument("--dry-level", type=int, default=0,
                         help="DO level treated as dry, 0 or 1 after calibration")
     args = parser.parse_args()
 

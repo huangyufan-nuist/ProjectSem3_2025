@@ -42,6 +42,8 @@ def simulate(days: int = TARGET_DAYS) -> pd.DataFrame:
 
 def load_local(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path, parse_dates=["timestamp"])
+    if "soil_digital" in df.columns:
+        df["soil_moisture_pct"] = df["soil_digital"].map({0: 20.0, 1: 80.0})
     for col in ["temperature_c", "humidity_pct", "soil_moisture_pct"]:
         if col not in df.columns:
             df[col] = np.nan
