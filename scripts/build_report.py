@@ -1,5 +1,6 @@
 """Generate the English technical report from the cover template and run outputs."""
 import json
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -23,8 +24,11 @@ PLACEHOLDERS = {
     "SETU ID:": " 20119455",
     "Email:": " 202583890010@nuist.edu.cn",
     "GitHub URL:": " https://github.com/huangyufan-nuist/ProjectSem3_2025",
-    "Demo": " [Bilibili Video URL]",
+    "Demo": " https://www.bilibili.com/video/BV1dmCCz3EY9/",
 }
+
+COVER_DATE = "18 / 12 / 2026"
+COVER_PERIOD = "Project Period: 04 Dec 2026 to 08 Dec 2026"
 
 STATS_LABELS = {
     "temperature_c": "Temperature (C)",
@@ -49,14 +53,40 @@ def remove_stale_images(doc: Document) -> None:
 
 
 def fill_cover(doc: Document) -> None:
-    for para in doc.paragraphs:
+    paras = doc.paragraphs
+    contents_idx = next((i for i, p in enumerate(paras)
+                         if p.text.strip() == "Contents"), len(paras))
+    empty_seen = 0
+    for para in list(paras[:contents_idx]):
+        if para.text.strip() == "":
+            empty_seen += 1
+            if empty_seen > 3:
+                para._p.getparent().remove(para._p)
+
+    paras = doc.paragraphs
+    contents_idx = next((i for i, p in enumerate(paras)
+                         if p.text.strip() == "Contents"), len(paras))
+    for i, para in enumerate(paras):
         text = para.text.strip()
-        for key, value in PLACEHOLDERS.items():
-            if text.startswith(key):
-                run = para.add_run(value)
-                run.font.name = "Arial"
-                run.font.size = Pt(14)
-                break
+        if text == "/  /2025":
+            for run in list(para.runs):
+                run._r.getparent().remove(run._r)
+            period_run = para.add_run(COVER_PERIOD)
+            period_run.font.name = "Arial"
+            period_run.font.size = Pt(13)
+            para.add_run().add_break()
+            date_run = para.add_run(COVER_DATE)
+            date_run.font.name = "Arial"
+            date_run.font.size = Pt(13)
+        else:
+            for key, value in PLACEHOLDERS.items():
+                if text.startswith(key):
+                    run = para.add_run(value)
+                    run.font.name = "Arial"
+                    run.font.size = Pt(14)
+                    break
+        if i < contents_idx:
+            para.paragraph_format.space_after = Pt(4)
 
 
 def add_toc(doc: Document) -> None:
@@ -163,6 +193,26 @@ def add_figure(doc: Document, filename: str, caption: str) -> None:
     run.italic = True
 
 
+def add_commit_history(doc: Document) -> None:
+    try:
+        result = subprocess.run(
+            ["git", "log", "--oneline"], cwd=ROOT,
+            capture_output=True, text=True, check=True,
+        )
+        lines = [ln.strip() for ln in result.stdout.splitlines() if ln.strip()]
+    except Exception:
+        lines = []
+    if not lines:
+        body(doc, "No commit history is available.", indent=False)
+        return
+    for line in lines:
+        para = doc.add_paragraph()
+        run = para.add_run(line)
+        run.font.name = "Consolas"
+        run.font.size = Pt(9)
+        para.paragraph_format.space_after = Pt(2)
+
+
 def add_code(doc: Document, path: Path) -> None:
     heading(doc, path.name, level=1)
     text = path.read_text(encoding="utf-8")
@@ -233,14 +283,14 @@ def main() -> None:
         ["US-02", "Prepare sprint goal and burndown baseline", "2", "2"],
         ["US-03", "Create repository and README", "3", "3"],
         ["US-04", "Flash OS and connect peripherals", "4", "4"],
-        ["US-05", "Wire sensor, buzzer and button", "4", "4"],
+        ["US-05", "Wire the FC-28 sensor", "4", "4"],
         ["US-06", "Run collection or prepare public dataset", "5", "5"],
         ["US-07", "Filter noise and apply normalization", "3", "3"],
         ["US-08", "Compute statistics and plots", "3", "3"],
         ["US-09", "Train regression forecast", "4", "4"],
         ["US-10", "Train LSTM forecast", "5", "5"],
         ["US-11", "Evaluate both models", "2", "2"],
-        ["US-12", "Write report and record demo video", "4", "0"],
+        ["US-12", "Write report and record demo video", "4", "4"],
     ]
     add_table(doc, ["ID", "Task", "Estimated Hours", "Actual Hours"], sprint_rows)
     add_figure(doc, "fig_burndown.png", "Figure 1.1 Sprint burndown chart, estimated versus actual remaining hours")
@@ -267,7 +317,7 @@ def main() -> None:
     heading(doc, "3.2 Soil Moisture Sensor Description", level=1)
     body(doc, "The FC-28 probe contains two parallel metal electrodes. Soil water changes the resistance between the electrodes, and the module converts this change into an output level. The module provides an analog output and a digital output. The digital output switches when the onboard potentiometer threshold is crossed. The analog output requires an analog to digital converter, which was not available for this project, so the digital level was used for threshold detection.")
     heading(doc, "3.3 Circuit Connection", level=1)
-    body(doc, "Table 3.1 lists the basic wiring between the Raspberry Pi GPIO header and the modules. The sensor and button use the 3.3 V supply so that signal levels match the Pi GPIO.")
+    body(doc, "Table 3.1 lists the basic wiring between the Raspberry Pi GPIO header and the sensor. The sensor uses the 3.3 V supply so that signal levels match the Pi GPIO.")
     wiring_rows = [
         ["Sensor VCC", "Pin 1, 3.3 V", "Power"],
         ["Sensor GND", "Pin 6, GND", "Ground"],
@@ -279,7 +329,7 @@ def main() -> None:
 
     heading(doc, "4 SOFTWARE DEVELOPMENT")
     heading(doc, "4.1 Data Collection", level=1)
-    body(doc, "The Raspberry Pi script reads the sensor digital level and button state every 30 minutes and appends a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. Temperature and relative humidity were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. The soil moisture series is a generated gradual drying curve.")
+    body(doc, "The Raspberry Pi script reads the sensor digital level every 30 minutes and appends a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. Temperature and relative humidity were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. The soil moisture series is a generated gradual drying curve.")
     heading(doc, "4.2 Data Preprocessing", level=1)
     body(doc, "Missing values were filled by time interpolation. Two denoising methods were applied. A median filter removes isolated spikes, and a moving average smooths the remaining short term fluctuation. Each numeric column was then scaled to the zero to one range with min-max normalization.")
     heading(doc, "4.3 Descriptive Analysis", level=1)
@@ -323,7 +373,7 @@ def main() -> None:
     bullet(doc, "Future work could collect analog moisture values over several days, add outdoor temperature and humidity features, tune model hyperparameters, and connect an automatic watering actuator.")
 
     heading(doc, "Appendix A. Commit History")
-    body(doc, "Paste the Git command history from the remote repository here. The command git log --oneline lists the commits in chronological order.", indent=False)
+    add_commit_history(doc)
 
     heading(doc, "Appendix B. Source Code")
     for code_file in sorted(SRC.glob("*.py")):

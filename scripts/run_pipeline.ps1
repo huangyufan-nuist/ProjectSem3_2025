@@ -1,7 +1,7 @@
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-python src/prepare_dataset.py --source simulated
+python src/prepare_dataset.py --source mixed
 python src/preprocess.py
 python src/analyze.py
 python src/model_regression.py

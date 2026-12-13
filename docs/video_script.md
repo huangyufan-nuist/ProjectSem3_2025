@@ -1,5 +1,7 @@
 # Demo Video Script and Bilibili Upload Guide
 
+> 注意：本文件是早期录屏规划稿，最终旁白以 `docs/voiceover_script.md` 和已上传的 B 站视频为准。若两者措辞冲突，以 voiceover_script.md 为准。
+
 视频总长控制在 10 分钟以内。老师是外教，建议旁白用英文，配英文字幕。画面可以直接录屏加实物拍摄。脚本时间是建议值，按实际讲解速度调整。
 
 ## 一、分镜脚本
@@ -8,7 +10,7 @@
 
 画面展示仓库首页和树莓派实物。
 
-旁白要点。This project uses a Raspberry Pi with a soil moisture sensor to collect environmental data, and builds linear regression and LSTM models to forecast humidity trends. The project was managed with a single two-week Scrum sprint.
+旁白要点。This project uses a Raspberry Pi with a soil moisture sensor to collect environmental data, and builds linear regression and LSTM models to forecast temperature trends. The project was managed with a single two-week Scrum sprint.
 
 ### 0:40 到 1:40 Agile Process
 
@@ -20,13 +22,13 @@
 
 画面拍树莓派，传感器，探针插入盆栽，面包板接线特写。
 
-旁白要点。The hardware is a Raspberry Pi 5, an FC-28 soil moisture sensor, a buzzer, a button, jumper wires and a breadboard. The sensor VCC connects to 3.3V, GND to GND, and the digital output to GPIO17. The buzzer connects to GPIO27 and the button to GPIO22. The FC-28 digital output is used because no ADC module was available.
+旁白要点。The hardware is a Raspberry Pi 5 and an FC-28 soil moisture sensor with jumper wires and a breadboard. The sensor VCC connects to 3.3V, GND to GND, and the digital output to GPIO17. The buzzer and button are code-only pins and were not wired in this demo. The FC-28 digital output is used because no ADC module was available.
 
 ### 3:00 到 4:20 Data Collection
 
 画面展示 data/raw 目录里的 CSV 文件和前几行。
 
-旁白要点。Data was sampled every 30 minutes. The collection script logs timestamp, digital soil state and button state to a CSV file. For this draft the pipeline ran on simulated data. A public UCI dataset is also supported when real collection is limited. The actual data source is stated in the report.
+旁白要点。Data was sampled every 30 minutes. The collection script logs timestamp and digital soil state to a CSV file. The final run uses mixed data. Temperature and humidity come from the UCI public dataset, and soil moisture is a generated drying curve. The actual data source is stated in the report.
 
 ### 4:20 到 5:40 Preprocessing and Analysis
 
@@ -44,7 +46,7 @@
 
 画面展示 model_metrics.csv 和 Figure 4.7 对比图。
 
-旁白要点。Metrics are MAE, RMSE and R2. On the current smooth series, linear regression has slightly lower error than the LSTM. The LSTM keeps the ability to capture recurrent periodic patterns, and its advantage should become clearer on a longer and more variable real dataset.
+旁白要点。Metrics are MAE, RMSE and R2. The regression has a slightly lower MAE, while the LSTM has a lower RMSE and a higher R2. The LSTM keeps the ability to capture recurrent periodic patterns, and its advantage should become clearer on a longer and more variable real dataset.
 
 ### 8:20 到 9:10 Challenges and Improvements
 

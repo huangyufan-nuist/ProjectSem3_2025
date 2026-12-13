@@ -1,6 +1,6 @@
 # ProjectSem3_2025
 
-Raspberry Pi based soil moisture and humidity trend modeling and prediction,
+Raspberry Pi based soil moisture monitoring and temperature trend prediction,
 managed with a single two-week Scrum sprint.
 
 ## Structure
@@ -24,7 +24,7 @@ pip install -r requirements.txt
 ## Run the pipeline
 
 ```
-python src/prepare_dataset.py --source simulated
+python src/prepare_dataset.py --source mixed
 python src/preprocess.py
 python src/analyze.py
 python src/model_regression.py

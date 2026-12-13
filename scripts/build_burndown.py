@@ -20,27 +20,27 @@ STORIES = [
     ("US-02", "Sprint planning", "As a Scrum Master, I want a one-sprint plan and backlog so that progress can be tracked.", 2, "High", "Done", 2, "Scrum Master"),
     ("US-03", "Version control", "As a developer, I want a Git repository so that code is managed and collaboration is recorded.", 3, "High", "Done", 3, "Developer"),
     ("US-04", "Device setup", "As a developer, I want to set up the Raspberry Pi OS and peripherals so that the device is ready.", 3, "High", "Done", 4, "Developer"),
-    ("US-05", "Sensor calibration", "As a developer, I want to connect and calibrate the soil moisture sensor so that readings are valid.", 3, "High", "In Progress", 4, "Developer"),
-    ("US-06", "Data collection", "As a developer, I want two days of readings or a public dataset so that model input is available.", 5, "High", "In Progress", 5, "Developer"),
+    ("US-05", "Sensor calibration", "As a developer, I want to connect and calibrate the soil moisture sensor so that readings are valid.", 3, "High", "Done", 4, "Developer"),
+    ("US-06", "Data collection", "As a developer, I want two days of readings or a public dataset so that model input is available.", 5, "High", "Done", 5, "Developer"),
     ("US-07", "Data preprocessing", "As a developer, I want denoising and normalization so that data is ready for modeling.", 3, "High", "Done", 3, "Developer"),
     ("US-08", "Data analysis", "As a developer, I want descriptive statistics and plots so that data characteristics are clear.", 2, "Medium", "Done", 3, "Developer"),
     ("US-09", "Regression model", "As a developer, I want a linear regression forecast so that a baseline 12-hour prediction is available.", 3, "High", "Done", 4, "Developer"),
     ("US-10", "LSTM model", "As a developer, I want a lightweight LSTM forecast so that periodic patterns are captured.", 5, "High", "Done", 5, "Developer"),
     ("US-11", "Model evaluation", "As a developer, I want to compare model performance so that prediction quality can be judged.", 2, "Medium", "Done", 2, "Developer"),
-    ("US-12", "Report and demo", "As a project owner, I want the report, burndown chart and demo video so that the project can be submitted.", 5, "High", "In Progress", 4, "Product Owner"),
+    ("US-12", "Report and demo", "As a project owner, I want the report, burndown chart and demo video so that the project can be submitted.", 5, "High", "Done", 4, "Product Owner"),
 ]
 
 DAYS = [
-    ("Day 1", "2025-12-14", 38),
-    ("Day 2", "2025-12-15", 34),
-    ("Day 3", "2025-12-16", 30),
-    ("Day 4", "2025-12-17", 26),
-    ("Day 5", "2025-12-18", 23),
-    ("Day 6", "2025-12-21", 19),
-    ("Day 7", "2025-12-22", 15),
-    ("Day 8", "2025-12-23", 10),
-    ("Day 9", "2025-12-24", 5),
-    ("Day 10", "2025-12-25", 0),
+    ("Day 1", "2026-12-04", 38),
+    ("Day 2", "2026-12-05", 34),
+    ("Day 3", "2026-12-06", 30),
+    ("Day 4", "2026-12-07", 26),
+    ("Day 5", "2026-12-08", 23),
+    ("Day 6", "2026-12-09", 19),
+    ("Day 7", "2026-12-10", 15),
+    ("Day 8", "2026-12-11", 10),
+    ("Day 9", "2026-12-12", 5),
+    ("Day 10", "2026-12-13", 0),
 ]
 
 
@@ -72,7 +72,7 @@ def main() -> None:
     ws2 = wb.create_sheet("Sprint Backlog")
     ws2.append(["Sprint", "Sprint 1"])
     ws2.append(["Duration", "Two weeks, ten working days"])
-    ws2.append(["Sprint Goal", "Build the sensor data pipeline and deliver humidity trend forecasts with a documented report."])
+    ws2.append(["Sprint Goal", "Build the sensor data pipeline and deliver temperature trend forecasts with a documented report."])
     ws2.append([])
     headers2 = ["ID", "Selected User Story", "Tasks", "Estimated Hours", "Actual Hours", "Status"]
     ws2.append(headers2)
@@ -82,14 +82,14 @@ def main() -> None:
         ("US-02", "Plan the sprint", "Prepare sprint goal, backlog and burndown baseline", 2, 2, "Done"),
         ("US-03", "Set up version control", "Create repository, initial commit and README", 3, 3, "Done"),
         ("US-04", "Prepare the Pi", "Flash Raspberry Pi OS, connect keyboard, mouse and display", 4, 4, "Done"),
-        ("US-05", "Wire the sensor", "Connect FC-28, buzzer and button, check levels", 4, 4, "In Progress"),
-        ("US-06", "Obtain data", "Run collection or prepare public dataset CSV", 5, 5, "In Progress"),
+        ("US-05", "Wire the sensor", "Connect and check the FC-28 sensor level", 4, 4, "Done"),
+        ("US-06", "Obtain data", "Run collection or prepare public dataset CSV", 5, 5, "Done"),
         ("US-07", "Preprocess data", "Apply median and moving-average filter, min-max scale", 3, 3, "Done"),
         ("US-08", "Analyze data", "Compute statistics and draw time-series plots", 3, 3, "Done"),
         ("US-09", "Train regression", "Build multi-output linear regression and 12-hour forecast", 4, 4, "Done"),
         ("US-10", "Train LSTM", "Build lightweight LSTM and periodic forecast", 5, 5, "Done"),
         ("US-11", "Evaluate models", "Compute MAE, RMSE, R2 and comparison plot", 2, 2, "Done"),
-        ("US-12", "Prepare submission", "Write report, record demo video, push final commits", 4, 0, "In Progress"),
+        ("US-12", "Prepare submission", "Write report, record demo video, push final commits", 4, 4, "Done"),
     ]
     for row in tasks:
         ws2.append(list(row))

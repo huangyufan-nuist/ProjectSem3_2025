@@ -1,6 +1,6 @@
 # 学期大作业上手指南
 
-这份指南只给你本人看，不会交上去。提交给老师的报告必须全英文，本指南用中文讲解，专业术语保留英文。当前仓库里跑通的是 simulated 模拟数据，所有统计数字和模型指标都是草稿结果。换真实采集数据或公开数据集之后必须重跑管线，报告里的数字会随之改变。
+这份指南只给你本人看，不会交上去。提交给老师的报告必须全英文，本指南用中文讲解，专业术语保留英文。当前最终管线跑 mixed 模式。温度湿度来自 UCI 公开数据集，土壤湿度为生成干燥曲线。统计数字和模型指标以 data/processed 目录为准。
 
 ## 一、作业到底要交什么
 
@@ -35,7 +35,7 @@ Scrum 里有三个角色。Product Owner 决定做什么和优先级。Scrum Mas
 
 FC-28 有两种输出。DO 是数字输出，湿度低于或高于阈值时输出高电平或低电平，树莓派 GPIO 可以直接读。AO 是模拟输出，输出随湿度连续变化的电压，GPIO 读不了连续电压，需要外接 ADC 模数转换模块，例如 MCP3008。你手里没有 ADC 模块，也没有环境温湿度硬件，这两点已定案。温度湿度连续数据走 UCI 公开数据集，土壤湿度连续值由脚本生成。
 
-接线按 BCM 编号。Sensor VCC 接 Pin1 3.3V。Sensor GND 接 Pin6 GND。Sensor DO 接 GPIO17 Pin11。Buzzer I/O 接 GPIO27 Pin13，低电平触发。Button I/O 接 GPIO22 Pin15。用 3.3V 供电是为了让输出电平匹配 GPIO 的 3.3V 逻辑电平。
+接线按 BCM 编号。实际只接传感器。Sensor VCC 接 Pin1 3.3V。Sensor GND 接 Pin6 GND。Sensor DO 接 GPIO17 Pin11。蜂鸣器 GPIO27 Pin13 和按钮 GPIO22 Pin15 只是代码预留引脚，实物没有接线。用 3.3V 供电是为了让输出电平匹配 GPIO 的 3.3V 逻辑电平。
 
 ### Part 3 建模与预测
 
@@ -59,7 +59,7 @@ FC-28 有两种输出。DO 是数字输出，湿度低于或高于阈值时输�
 - README.md 项目说明。
 - requirements.txt Python 依赖清单。
 - data/DATA_SOURCE.md 三种数据源说明。
-- data/raw/sensor_data.csv 当前模拟数据，672 行，14 天，30 分钟间隔。
+- data/raw/sensor_data.csv 当前 mixed 数据，672 行，14 天，30 分钟间隔。
 - data/processed 目录放清洗后数据，归一化数据，统计结果，指标结果和 scaler 参数。
 - src/config.py 所有路径和超参数常量。
 - src/prepare_dataset.py 数据入口，支持 simulated，local，uci 三种来源。
@@ -84,7 +84,7 @@ FC-28 有两种输出。DO 是数字输出，湿度低于或高于阈值时输�
 逐条执行以下命令。
 
 ```
-python src/prepare_dataset.py --source simulated
+python src/prepare_dataset.py --source mixed
 python src/preprocess.py
 python src/analyze.py
 python src/model_regression.py
@@ -101,7 +101,7 @@ python scripts/build_report.py
 powershell -ExecutionPolicy Bypass -File scripts/convert_pdf.ps1
 ```
 
-当前草稿的模拟数据结果如下，只作参考。Linear Regression MAE 0.452，RMSE 0.571，R2 0.995。LSTM MAE 0.656，RMSE 0.803，R2 0.990。温度 mean 21.99，std 2.778，min 17.808，median 22.019，max 26.064。湿度 mean 57.973，std 8.206，min 45.805，median 57.871，max 70.330，缺失 3 个。土壤湿度 mean 34.590，std 15.784，min 17.037，median 28.568，max 78.357。
+当前 mixed 数据结果如下。Linear Regression MAE 0.967，RMSE 1.426，R2 0.299。LSTM MAE 1.022，RMSE 1.273，R2 0.441。温度 mean 19.94，std 1.618，min 16.814，median 19.774，max 23.669。湿度 mean 41.09，std 2.65，min 34.981，median 40.728，max 48.533。土壤湿度 mean 34.616，std 15.741，min 16.597，median 28.856，max 78.405。
 
 ## 五、树莓派实操步骤
 
@@ -121,10 +121,10 @@ sudo apt upgrade -y
 
 ```
 sudo apt install -y python3-pip
-pip3 install gpiozero pandas numpy matplotlib scikit-learn tensorflow
+pip3 install gpiozero
 ```
 
-tensorflow 体积较大，如果树莓派资源紧张，可以只在电脑上跑建模部分，树莓派只负责采集 CSV。
+树莓派 2GB 不装 tensorflow。建模部分在电脑上跑，树莓派只负责采集 CSV。
 
 ### 第二步 接线
 

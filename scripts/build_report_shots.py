@@ -17,12 +17,12 @@ def main():
     cover = doc[0].get_pixmap(matrix=MATRIX)
     cover.save(OUT / "still_report_cover.png")
 
-    contents = doc[2].get_pixmap(matrix=MATRIX)
+    contents = doc[1].get_pixmap(matrix=MATRIX)
     contents.save(OUT / "still_report_contents.png")
 
-    page = doc[13]
+    page = doc[12]
     rect = page.rect
-    clip = fitz.Rect(56, 340, rect.width - 56, 570)
+    clip = fitz.Rect(56, 350, rect.width - 56, 570)
     challenges = page.get_pixmap(matrix=MATRIX, clip=clip)
     challenges.save(OUT / "still_challenges.png")
 
