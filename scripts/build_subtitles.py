@@ -111,7 +111,7 @@ def split_line(text: str, width: int = 48) -> str:
             lines.append(cur)
             cur = w
     lines.append(cur)
-    return "\n".join(lines[:3])
+    return "\n".join(lines[:4])
 
 
 def main():
