@@ -54,7 +54,8 @@
 3. GitHub 建远程仓库，push，截图替换 fig_repo_placeholder.png。已完成。
 4. 接线图已完成。全英文原理图由 scripts/build_wiring_figure.py 生成，覆盖 fig_wiring_placeholder.png，三线对应 Pin1 3.3V/VCC、Pin6 GND/GND、Pin11 GPIO17/DO，AO 不接。
 5. 填封面 Name、Email、GitHub URL、视频 URL、日期。Name=Huang Yufan，Email=202583890010@nuist.edu.cn，GitHub URL=https://github.com/huangyufan-nuist/ProjectSem3_2025。
-6. 录 10 分钟以内演示视频传 Bilibili，链接回填封面。素材与分镜清单见 docs/video_materials.md。待补录屏：Excel 翻页、代码目录与脚本、CSV 前几行、GitHub 滚动、报告封面目录。两段对比视频已改名 干燥状态.mp4 / 湿润状态.mp4。本机无 ffmpeg，云端工具不拼片，成片用剪映等桌面编辑器。
+6. 录 10 分钟以内演示视频传 Bilibili，链接回填封面。素材与分镜清单见 docs/video_materials.md。待补录屏：Excel 翻页、代码目录与脚本、CSV 前几行、GitHub 滚动、报告封面目录。两段对比视频已改名 干燥状态.mp4 / 湿润状态.mp4。
+   ffmpeg 9.1 已由 winget 安装，路径 C:\Users\hyfgg\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin。编排脚本 scripts/build_demo_video.py 已生成无配音粗剪 图片视频素材\ProjectSem3_2025_Demo_silent.mp4，1920x1080，约 2 分 51 秒，无音轨。第 4 数据、第 8 挑战、第 10 结尾为英文占位卡，待补屏录后替换。补录素材后重跑脚本即可刷新粗剪，最后再配音加字幕传 B 站。
 7. 最后一次提交后执行 git log --oneline，贴进 Appendix A。
 8. 重新生成 docx 与 PDF，核对目录、图表、无中文、指标一致，数据源措辞如实。
 

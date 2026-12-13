@@ -7,3 +7,7 @@ __pycache__/
 data/raw/energydata_complete.csv
 data/raw/uci.zip
 data/raw/pi_collected.csv
+
+# Video build intermediates
+docs/video_build/
+*.mp4
