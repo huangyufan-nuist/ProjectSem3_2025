@@ -85,7 +85,8 @@ SEGMENTS = [
     {
         "audio": "8. Challenges and Improvements.m4a",
         "clips": [
-            {"kind": "title", "title": "8. Challenges and Improvements", "subtitle": "Report section to be added"},
+            {"kind": "title", "title": "8. Challenges and Improvements", "subtitle": "Limitations and future work"},
+            {"kind": "image", "src": STILL / "still_challenges.png"},
         ],
     },
     {
@@ -98,7 +99,9 @@ SEGMENTS = [
     {
         "audio": "10. Closing.m4a",
         "clips": [
-            {"kind": "title", "title": "10. Closing", "subtitle": "Report cover to be added"},
+            {"kind": "title", "title": "10. Closing", "subtitle": "Final report cover and contents"},
+            {"kind": "image", "src": STILL / "still_report_cover.png"},
+            {"kind": "image", "src": STILL / "still_report_contents.png"},
         ],
     },
 ]

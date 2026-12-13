@@ -53,12 +53,14 @@
 2. 盆栽拍照与素材归档，已完成。素材目录 C:\Users\hyfgg\Desktop\学期大作业\图片视频素材，两段对比视频加六张实拍图。用户决定不补整机全貌照，保留排针特写图，后续在图上标注针脚对应关系。
 3. GitHub 建远程仓库，push，截图替换 fig_repo_placeholder.png。已完成。
 4. 接线图已完成。全英文原理图由 scripts/build_wiring_figure.py 生成，覆盖 fig_wiring_placeholder.png，三线对应 Pin1 3.3V/VCC、Pin6 GND/GND、Pin11 GPIO17/DO，AO 不接。
-5. 填封面 Name、Email、GitHub URL、视频 URL、日期。Name=Huang Yufan，Email=202583890010@nuist.edu.cn，GitHub URL=https://github.com/huangyufan-nuist/ProjectSem3_2025。
+5. 填封面 Name、Email、GitHub URL、视频 URL、日期。Name=Huang Yufan，NUIST/SETU ID=20119455，Email=202583890010@nuist.edu.cn，GitHub URL=https://github.com/huangyufan-nuist/ProjectSem3_2025，以上已填。Demo Video URL 待 B 站链接回填，日期待补。
 6. 录 10 分钟以内演示视频传 Bilibili，链接回填封面。素材与分镜清单见 docs/video_materials.md。待补录屏：Excel 翻页、代码目录与脚本、CSV 前几行、GitHub 滚动、报告封面目录。两段对比视频已改名 干燥状态.mp4 / 湿润状态.mp4。
    ffmpeg 9.1 已由 winget 安装，路径 C:\Users\hyfgg\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin。编排脚本 scripts/build_demo_video.py 生成无配音粗剪 图片视频素材\ProjectSem3_2025_Demo_silent.mp4，1920x1080，30fps，无音轨。scripts/build_still_frames.py 自动渲染四张替代素材图到 docs/figures/stills：Product Backlog、Sprint Backlog、CSV 表头、代码目录树，已接入第 2、4、6 段。标题卡为深蓝黑渐变，右上青色光晕圆环，右下大号章节水印数字，顶部青色小标签加短横条，白色粗体标题加浅灰副标题，底部左右项目名与仓库名。独立英文旁白稿 docs/voiceover_script.md，十段对齐画面。第 8 挑战、第 10 结尾仍是标题卡占位，待报告挑战页和封面目录截图后替换。
    旁白音频已录好，目录 C:\Users\hyfgg\Desktop\学期大作业\音频素材，十段 m4a，文件名与十段标题对应。ffprobe 时长：1 Opening 33.60s，2 Agile 45.63s，3 Hardware 56.64s，4 Data 27.05s，5 Preprocess 34.35s，6 Models 41.37s，7 Evaluation 49.92s，8 Challenges 38.21s，9 Repository 23.27s，10 Closing 20.03s。
-   正式成片 图片视频素材\ProjectSem3_2025_Demo_final.mp4，脚本 scripts/build_final_video.py，h264 + aac 192k 44.1k 双声道，1920x1080 30fps，总时长 6 分 16 秒。每段画面时长盖住对应音频加 0.6s 尾垫，标题卡固定 3.5s，单标题段承担整段时长，其余静态图平分剩余预算。音量 mean -23.3dB，max -2.7dB，无静音无削波。待办：英文字幕 SRT 对齐烧录；第 8 挑战、第 10 结尾仍是标题卡占位，待报告挑战页和封面目录截图替换后重跑；最后传 B 站回填封面链接。
-   代码审查修复（DeepSeek harness 核对属实）：collect_sensor.py 的 --dry-level 默认由 1 改为 0，注释标明 state 0 dry 1 wet；prepare_dataset.py load_local 把 soil_digital 二值映射为 20/80 的 soil_moisture_pct，button_pressed 丢弃，温湿度仍留 NaN；requirements.txt 加电脑侧与 Pi 侧分区注释，Pi 只装 gpiozero 不装 tensorflow。最终建模仍走 mixed，local 仅保留入口。本轮 src 与 requirements 改动尚未提交 git。
+   正式成片 图片视频素材\ProjectSem3_2025_Demo_final.mp4（无字幕），脚本 scripts/build_final_video.py，h264 + aac 192k 44.1k 双声道，1920x1080 30fps，总时长 6 分 16 秒。每段画面时长盖住对应音频加 0.6s 尾垫，标题卡固定 3.5s，单标题段承担整段时长，其余静态图平分剩余预算。音量 mean -23.3dB，max -2.7dB，无静音无削波。
+   字幕成片 图片视频素材\ProjectSem3_2025_Demo_final_sub.mp4，脚本 scripts/build_subtitles.py。faster-whisper small，CPU int8，ffmpeg 转 16k 单声道 PCM 读 numpy 绕开 PyAV 解码不兼容。识别 56 条 segment，时间戳按段偏移对齐，文本用旁白稿 REWRITE 字典覆盖 ASR 错误。SRT 在 docs/video_build/subtitles.srt（gitignore），烧录为白字黑边底部居中。第 8 挑战、第 10 结尾已用报告截图替换：still_challenges.png 裁自 PDF 4.7 小节，still_report_cover.png 封面，still_report_contents.png 目录，生成脚本 scripts/build_report_shots.py。
+   待办：传 B 站后把视频 URL 回填封面并重生成报告；封面日期 "/ /2025" 溢出到第二页形成近空白页，最终核对阶段修；Appendix A 贴 git log --oneline。
+   代码审查修复（DeepSeek harness 核对属实）：collect_sensor.py 的 --dry-level 默认由 1 改为 0，注释标明 state 0 dry 1 wet；prepare_dataset.py load_local 把 soil_digital 二值映射为 20/80 的 soil_moisture_pct，button_pressed 丢弃，温湿度仍留 NaN；requirements.txt 加电脑侧与 Pi 侧分区注释，Pi 只装 gpiozero 不装 tensorflow。最终建模仍走 mixed，local 仅保留入口。上一轮 src 与 requirements 改动已提交 bb06261 并 push main。
 7. 最后一次提交后执行 git log --oneline，贴进 Appendix A。
 8. 重新生成 docx 与 PDF，核对目录、图表、无中文、指标一致，数据源措辞如实。
 

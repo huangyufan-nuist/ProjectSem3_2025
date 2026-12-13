@@ -18,11 +18,11 @@ PROCESSED = ROOT / "data" / "processed"
 SRC = ROOT / "src"
 
 PLACEHOLDERS = {
-    "Name:": " [Your Name]",
-    "NUIST": " [Your NUIST ID]",
-    "SETU ID:": " [Your SETU ID]",
-    "Email:": " [Your Email]",
-    "GitHub URL:": " [GitHub Repository URL]",
+    "Name:": " Huang Yufan",
+    "NUIST": " 20119455",
+    "SETU ID:": " 20119455",
+    "Email:": " 202583890010@nuist.edu.cn",
+    "GitHub URL:": " https://github.com/huangyufan-nuist/ProjectSem3_2025",
     "Demo": " [Bilibili Video URL]",
 }
 
@@ -263,7 +263,7 @@ def main() -> None:
 
     heading(doc, "3 HARDWARE AND CIRCUIT CONNECTION")
     heading(doc, "3.1 Overview of System Hardware", level=1)
-    body(doc, "The system uses a Raspberry Pi 5 with 2 GB RAM as the main controller. Peripherals include a 7 inch HDMI display, a wired keyboard and mouse, a microSD card and a power supply. The sensing part is an FC-28 soil moisture probe placed in a potted plant. Supporting components are an active buzzer, a pushbutton, two LEDs, resistors, jumper wires and a breadboard.")
+    body(doc, "The system uses a Raspberry Pi 5 with 2 GB RAM as the main controller. Peripherals include a 7 inch HDMI display, a wired keyboard and mouse, a microSD card and a power supply. The sensing part is an FC-28 soil moisture probe placed in a potted plant. The kit also contained an active buzzer, a pushbutton, two LEDs, resistors, jumper wires and a breadboard, but only the sensor probe was wired for this demo.")
     heading(doc, "3.2 Soil Moisture Sensor Description", level=1)
     body(doc, "The FC-28 probe contains two parallel metal electrodes. Soil water changes the resistance between the electrodes, and the module converts this change into an output level. The module provides an analog output and a digital output. The digital output switches when the onboard potentiometer threshold is crossed. The analog output requires an analog to digital converter, which was not available for this project, so the digital level was used for threshold detection.")
     heading(doc, "3.3 Circuit Connection", level=1)
@@ -272,8 +272,6 @@ def main() -> None:
         ["Sensor VCC", "Pin 1, 3.3 V", "Power"],
         ["Sensor GND", "Pin 6, GND", "Ground"],
         ["Sensor DO", "GPIO17, Pin 11", "Digital moisture level"],
-        ["Buzzer I/O", "GPIO27, Pin 13", "Dry alert, active low"],
-        ["Button I/O", "GPIO22, Pin 15", "Manual read trigger"],
     ]
     add_table(doc, ["Component Pin", "Raspberry Pi Pin", "Purpose"], wiring_rows)
     body(doc, "Figure 3.1 shows the physical wiring and the final working setup.")
