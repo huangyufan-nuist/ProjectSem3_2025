@@ -9,7 +9,7 @@ managed with a single two-week Scrum sprint.
 - `src/prepare_dataset.py` builds a unified CSV from local collection, a public UCI dataset, or simulated data.
 - `src/preprocess.py` applies median and moving-average denoising and min-max normalization.
 - `src/analyze.py` computes descriptive statistics and draws time-series plots.
-- `src/model_regression.py` builds a direct multi-output linear regression forecast.
+- `src/model_regression.py` builds a multi-step linear regression forecast.
 - `src/model_lstm.py` builds a lightweight LSTM forecast.
 - `src/evaluate.py` compares both models with MAE, RMSE and R2.
 - `docs/burndown.xlsx` holds the product backlog, sprint backlog and burndown chart.

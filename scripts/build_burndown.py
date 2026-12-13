@@ -86,7 +86,7 @@ def main() -> None:
         ("US-06", "Obtain data", "Run collection or prepare public dataset CSV", 5, 5, "Done"),
         ("US-07", "Preprocess data", "Apply median and moving-average filter, min-max scale", 3, 3, "Done"),
         ("US-08", "Analyze data", "Compute statistics and draw time-series plots", 3, 3, "Done"),
-        ("US-09", "Train regression", "Build multi-output linear regression and 12-hour forecast", 4, 4, "Done"),
+        ("US-09", "Train regression", "Build multi-step linear regression and 12-hour forecast", 4, 4, "Done"),
         ("US-10", "Train LSTM", "Build lightweight LSTM and periodic forecast", 5, 5, "Done"),
         ("US-11", "Evaluate models", "Compute MAE, RMSE, R2 and comparison plot", 2, 2, "Done"),
         ("US-12", "Prepare submission", "Write report, record demo video, push final commits", 4, 4, "Done"),

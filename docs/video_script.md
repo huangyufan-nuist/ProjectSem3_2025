@@ -40,7 +40,7 @@
 
 画面依次展示 model_regression.py，model_lstm.py，两张预测图和对比图。
 
-旁白要点。The baseline is a direct multi-output linear regression model. It takes the last 24 samples and outputs the next 24 steps, which is a 12 hour forecast at 30 minute intervals. The LSTM has one 16 unit layer and one dense output layer. Both models are trained on the earlier portion and tested on the later portion, without shuffling.
+旁白要点。The baseline is a multi-step linear regression model. It takes the last 24 samples and outputs the next 24 steps, which is a 12 hour forecast at 30 minute intervals. The LSTM has one 16 unit layer and one dense output layer. Both models are trained on the earlier portion and tested on the later portion, without shuffling.
 
 ### 7:20 到 8:20 Evaluation
 

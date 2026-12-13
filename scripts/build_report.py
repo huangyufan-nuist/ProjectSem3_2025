@@ -347,7 +347,7 @@ def main() -> None:
     add_figure(doc, "fig_scatter.png", "Figure 4.3 Temperature versus humidity")
 
     heading(doc, "4.4 Linear Regression Model", level=1)
-    body(doc, "A direct multi-output linear regression model was used as the baseline. The input was a sequence of the last 24 samples, and the output covered the next 24 steps, which equals a 12 hour forecast at a 30 minute sampling interval. The model was trained on the earlier portion of the series and tested on the later portion.")
+    body(doc, "A multi-step linear regression model was used as the baseline. The input was a sequence of the last 24 samples, and the output covered the next 24 steps, which equals a 12 hour forecast at a 30 minute sampling interval. The model was trained on the earlier portion of the series and tested on the later portion.")
     add_figure(doc, "fig_regression.png", "Figure 4.4 Linear regression 12-hour temperature forecast")
 
     heading(doc, "4.5 LSTM Model", level=1)

@@ -51,20 +51,20 @@ python src/collect_sensor.py --once
 
 ## 第三组 替换报告占位图
 
-7. 仓库页面截图。包含目录结构和文件列表，保存为 docs/figures/fig_repo_placeholder.png，直接覆盖现有占位图。
-8. 树莓派接线实物照片。探针插入盆栽，面包板线序清楚，光线充足，保存为 docs/figures/fig_wiring_placeholder.png，覆盖占位图。
-9. 如果后面改了代码或图表，重新跑管线和报告生成命令，保证附录 B 源码和仓库里的代码一致。
+8. 仓库页面截图。包含目录结构和文件列表，保存为 docs/figures/fig_repo_placeholder.png，直接覆盖现有占位图。
+9. 树莓派接线实物照片。探针插入盆栽，面包板线序清楚，光线充足，保存为 docs/figures/fig_wiring_placeholder.png，覆盖占位图。
+10. 如果后面改了代码或图表，重新跑管线和报告生成命令，保证附录 B 源码和仓库里的代码一致。
 
 ## 第四组 数据源定案并重跑结果
 
-10. 数据源已定。夜间断电无法长期采集，不跑树莓派两天采集。温度和相对湿度取 UCI 公开数据集，土壤湿度连续值由脚本生成干燥曲线。
-11. 准备混合数据，执行。
+11. 数据源已定。夜间断电无法长期采集，不跑树莓派两天采集。温度和相对湿度取 UCI 公开数据集，土壤湿度连续值由脚本生成干燥曲线。
+12. 准备混合数据，执行。
 
 ```
 python src/prepare_dataset.py --source mixed
 ```
 
-12. 重跑完整管线。
+13. 重跑完整管线。
 
 ```
 python src/preprocess.py
@@ -74,8 +74,8 @@ python src/model_lstm.py
 python src/evaluate.py
 ```
 
-13. 打开 data/processed/model_metrics.csv 和 descriptive_stats.csv，核对数字。报告表格会自动读取这些结果。
-14. 检查报告 4.1 节措辞，温度湿度写明来自 public dataset，土壤湿度写明 generated 或 simulated。不能写成树莓派实物采集。
+14. 打开 data/processed/model_metrics.csv 和 descriptive_stats.csv，核对数字。报告表格会自动读取这些结果。
+15. 检查报告 4.1 节措辞，温度湿度写明来自 public dataset，土壤湿度写明 generated 或 simulated。不能写成树莓派实物采集。
 
 ## 第五组 记录提交历史
 

@@ -1,4 +1,4 @@
-"""Direct multi-output linear regression for temperature forecast."""
+"""Multi-step linear regression for temperature forecast."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
