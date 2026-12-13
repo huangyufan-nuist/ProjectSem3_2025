@@ -392,7 +392,7 @@ def main() -> None:
     add_figure(doc, "fig_regression.png", "Figure 4.4 Ridge regression 12-hour temperature forecast")
 
     heading(doc, "4.5 LSTM Model", level=1)
-    body(doc, "A lightweight LSTM network was used to capture periodic sequence patterns. The network contains one LSTM layer with 16 units and one dense output layer. The same 24 sample input window and 24 step forecast horizon were used. Figure 4.5 shows the training and validation loss, and Figure 4.6 shows the LSTM forecast.")
+    body(doc, "A lightweight LSTM network was used to model the sequence. The network contains one LSTM layer with 16 units and one dense output layer. The same 24 sample input window and 24 step forecast horizon were used. Figure 4.5 shows the training and validation loss, and Figure 4.6 shows the LSTM forecast.")
     add_figure(doc, "fig_lstm_loss.png", "Figure 4.5 LSTM training curve")
     add_figure(doc, "fig_lstm.png", "Figure 4.6 LSTM 12-hour temperature forecast")
 

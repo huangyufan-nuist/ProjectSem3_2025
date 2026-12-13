@@ -19,7 +19,7 @@ ITEMS = [
 ]
 
 ABOUT = ("Raspberry Pi soil moisture monitoring and temperature "
-         "trend prediction, managed with a single two-week Scrum sprint.")
+         "trend prediction, managed with a single sprint of ten working days.")
 
 
 def main() -> None:
