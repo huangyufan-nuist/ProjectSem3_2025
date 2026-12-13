@@ -24,24 +24,39 @@ STORIES = [
     ("US-06", "Data collection", "As a developer, I want two days of readings or a public dataset so that model input is available.", 5, "High", "Done", 5, "Developer"),
     ("US-07", "Data preprocessing", "As a developer, I want denoising and normalization so that data is ready for modeling.", 3, "High", "Done", 3, "Developer"),
     ("US-08", "Data analysis", "As a developer, I want descriptive statistics and plots so that data characteristics are clear.", 2, "Medium", "Done", 3, "Developer"),
-    ("US-09", "Regression model", "As a developer, I want a linear regression forecast so that a baseline 12-hour prediction is available.", 3, "High", "Done", 4, "Developer"),
+    ("US-09", "Regression model", "As a developer, I want a ridge regression forecast so that a baseline 12-hour prediction is available.", 3, "High", "Done", 4, "Developer"),
     ("US-10", "LSTM model", "As a developer, I want a lightweight LSTM forecast so that periodic patterns are captured.", 5, "High", "Done", 5, "Developer"),
     ("US-11", "Model evaluation", "As a developer, I want to compare model performance so that prediction quality can be judged.", 2, "Medium", "Done", 2, "Developer"),
     ("US-12", "Report and demo", "As a project owner, I want the report, burndown chart and demo video so that the project can be submitted.", 5, "High", "Done", 4, "Product Owner"),
 ]
 
+# Ten working days from Monday 07 Dec to Friday 18 Dec 2026.
 DAYS = [
-    ("Day 1", "2026-12-04", 38),
-    ("Day 2", "2026-12-05", 34),
-    ("Day 3", "2026-12-06", 30),
-    ("Day 4", "2026-12-07", 26),
-    ("Day 5", "2026-12-08", 23),
-    ("Day 6", "2026-12-09", 19),
-    ("Day 7", "2026-12-10", 15),
-    ("Day 8", "2026-12-11", 10),
-    ("Day 9", "2026-12-12", 5),
-    ("Day 10", "2026-12-13", 0),
+    ("Day 1", "2026-12-07"),
+    ("Day 2", "2026-12-08"),
+    ("Day 3", "2026-12-09"),
+    ("Day 4", "2026-12-10"),
+    ("Day 5", "2026-12-11"),
+    ("Day 6", "2026-12-14"),
+    ("Day 7", "2026-12-15"),
+    ("Day 8", "2026-12-16"),
+    ("Day 9", "2026-12-17"),
+    ("Day 10", "2026-12-18"),
 ]
+
+# Tasks completed per working day, by US id. Actual hours are retrospective estimates.
+DAILY_DONE = {
+    "Day 1": ["US-01"],
+    "Day 2": ["US-02"],
+    "Day 3": ["US-03"],
+    "Day 4": ["US-04"],
+    "Day 5": ["US-05"],
+    "Day 6": ["US-06"],
+    "Day 7": ["US-07", "US-08"],
+    "Day 8": ["US-09", "US-11"],
+    "Day 9": ["US-10"],
+    "Day 10": ["US-12"],
+}
 
 
 def style_header(ws, row, ncols):
@@ -71,12 +86,13 @@ def main() -> None:
 
     ws2 = wb.create_sheet("Sprint Backlog")
     ws2.append(["Sprint", "Sprint 1"])
-    ws2.append(["Duration", "Two weeks, ten working days"])
+    ws2.append(["Duration", "Ten working days, 07 Dec 2026 to 18 Dec 2026"])
     ws2.append(["Sprint Goal", "Build the sensor data pipeline and deliver temperature trend forecasts with a documented report."])
+    ws2.append(["Note", "Actual hours are retrospective estimates recorded after the sprint, not logged in real time."])
     ws2.append([])
     headers2 = ["ID", "Selected User Story", "Tasks", "Estimated Hours", "Actual Hours", "Status"]
     ws2.append(headers2)
-    style_header(ws2, 5, len(headers2))
+    style_header(ws2, 6, len(headers2))
     tasks = [
         ("US-01", "Define user stories", "Write and review acceptance criteria", 3, 3, "Done"),
         ("US-02", "Plan the sprint", "Prepare sprint goal, backlog and burndown baseline", 2, 2, "Done"),
@@ -86,11 +102,12 @@ def main() -> None:
         ("US-06", "Obtain data", "Run collection or prepare public dataset CSV", 5, 5, "Done"),
         ("US-07", "Preprocess data", "Apply median and moving-average filter, min-max scale", 3, 3, "Done"),
         ("US-08", "Analyze data", "Compute statistics and draw time-series plots", 3, 3, "Done"),
-        ("US-09", "Train regression", "Build multi-step linear regression and 12-hour forecast", 4, 4, "Done"),
+        ("US-09", "Train regression", "Build ridge regression and 12-hour forecast", 4, 4, "Done"),
         ("US-10", "Train LSTM", "Build lightweight LSTM and periodic forecast", 5, 5, "Done"),
         ("US-11", "Evaluate models", "Compute MAE, RMSE, R2 and comparison plot", 2, 2, "Done"),
         ("US-12", "Prepare submission", "Write report, record demo video, push final commits", 4, 4, "Done"),
     ]
+    actual_by_id = {row[0]: row[4] for row in tasks}
     for row in tasks:
         ws2.append(list(row))
     for i, w in enumerate([10, 22, 48, 16, 14, 12], 1):
@@ -99,11 +116,15 @@ def main() -> None:
     ws3 = wb.create_sheet("Burndown")
     ws3.append(["Working Day", "Date", "Estimated Remaining Hours", "Actual Remaining Hours"])
     style_header(ws3, 1, 4)
-    total = sum(r[6] for r in STORIES)
-    for idx, (day, date, actual) in enumerate(DAYS, start=1):
-        estimated = round(total * (1 - (idx - 1) / len(DAYS)), 1)
-        ws3.append([day, date, estimated, actual])
-    ws3.append(["End", "", 0, 0])
+    total = sum(r[3] for r in tasks)
+    estimated_curve, actual_curve = [], []
+    completed = 0
+    for idx, (day, date) in enumerate(DAYS, start=1):
+        estimated = round(total * (1 - (idx - 1) / (len(DAYS) - 1)), 1)
+        completed += sum(actual_by_id[uid] for uid in DAILY_DONE[day])
+        estimated_curve.append(estimated)
+        actual_curve.append(round(total - completed, 1))
+        ws3.append([day, date, estimated_curve[-1], actual_curve[-1]])
     for i, w in enumerate([12, 14, 24, 24], 1):
         ws3.column_dimensions[get_column_letter(i)].width = w
 
@@ -122,8 +143,8 @@ def main() -> None:
     wb.save(OUT)
 
     days = [d[0] for d in DAYS]
-    estimated = [round(total * (1 - i / len(DAYS)), 1) for i in range(len(DAYS))]
-    actual = [d[2] for d in DAYS]
+    estimated = estimated_curve
+    actual = actual_curve
     plt.figure(figsize=(9, 5))
     plt.plot(days, estimated, marker="o", label="Estimated")
     plt.plot(days, actual, marker="s", label="Actual")

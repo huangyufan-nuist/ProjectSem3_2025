@@ -1,8 +1,13 @@
 {
-  "linear_regression": {
+  "ridge_regression": {
     "MAE": 0.967,
     "RMSE": 1.426,
     "R2": 0.299
+  },
+  "persistence": {
+    "MAE": 0.91,
+    "RMSE": 1.277,
+    "R2": 0.438
   },
   "lstm": {
     "MAE": 1.022,

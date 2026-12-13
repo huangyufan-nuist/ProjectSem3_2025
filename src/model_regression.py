@@ -1,4 +1,4 @@
-"""Multi-step linear regression for temperature forecast."""
+"""Multi-step ridge regression for temperature forecast."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -31,15 +31,15 @@ def main() -> None:
     ss_tot = np.sum((y_true - y_true.mean()) ** 2)
     r2 = 1 - ss_res / ss_tot if ss_tot > 0 else float("nan")
 
-    print(f"Linear regression  MAE={mae:.3f}  RMSE={rmse:.3f}  R2={r2:.3f}")
+    print(f"Ridge regression  MAE={mae:.3f}  RMSE={rmse:.3f}  R2={r2:.3f}")
 
     sample = -1
     plt.figure(figsize=(10, 4))
     plt.plot(y_true[sample], label="ground truth")
-    plt.plot(y_pred[sample], label="linear regression")
+    plt.plot(y_pred[sample], label="ridge regression")
     plt.xlabel("Forecast step")
     plt.ylabel("Temperature (°C)")
-    plt.title("Linear regression 12-hour temperature forecast")
+    plt.title("Ridge regression 12-hour temperature forecast")
     plt.legend()
     plt.tight_layout()
     plt.savefig(FIGURES / "fig_regression.png", dpi=150)

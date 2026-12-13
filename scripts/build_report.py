@@ -28,7 +28,7 @@ PLACEHOLDERS = {
 }
 
 COVER_DATE = "18 / 12 / 2026"
-COVER_PERIOD = "Project Period: 04 Dec 2026 to 18 Dec 2026"
+COVER_PERIOD = "Project Period: 07 Dec 2026 to 18 Dec 2026"
 
 STATS_LABELS = {
     "temperature_c": "Temperature (C)",
@@ -193,6 +193,40 @@ def add_figure(doc: Document, filename: str, caption: str) -> None:
     run.italic = True
 
 
+def add_page_number(doc: Document) -> None:
+    for section in doc.sections:
+        para = section.footer.paragraphs[0]
+        para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+        run_begin = para.add_run()
+        begin = OxmlElement("w:fldChar")
+        begin.set(qn("w:fldCharType"), "begin")
+        run_begin._r.append(begin)
+
+        run_instr = para.add_run()
+        instr = OxmlElement("w:instrText")
+        instr.set(qn("xml:space"), "preserve")
+        instr.text = "PAGE"
+        run_instr._r.append(instr)
+
+        run_sep = para.add_run()
+        sep = OxmlElement("w:fldChar")
+        sep.set(qn("w:fldCharType"), "separate")
+        run_sep._r.append(sep)
+        placeholder = OxmlElement("w:t")
+        placeholder.text = "1"
+        run_sep._r.append(placeholder)
+
+        run_end = para.add_run()
+        end = OxmlElement("w:fldChar")
+        end.set(qn("w:fldCharType"), "end")
+        run_end._r.append(end)
+
+        for run in para.runs:
+            run.font.name = "Arial"
+            run.font.size = Pt(9)
+
+
 def add_commit_history(doc: Document) -> None:
     try:
         result = subprocess.run(
@@ -240,6 +274,7 @@ def main() -> None:
     doc = Document(COVER)
     remove_stale_images(doc)
     fill_cover(doc)
+    add_page_number(doc)
 
     for para in doc.paragraphs:
         if para.text.strip() == "Contents":
@@ -253,26 +288,26 @@ def main() -> None:
     doc.add_page_break()
 
     heading(doc, "1 THE AGILE PROCESS")
-    body(doc, "This project adopted Scrum, an Agile framework, to develop a temperature and moisture trend modeling and prediction system based on a Raspberry Pi and Python. Scrum provided a single time-boxed sprint, clear roles, backlog artifacts and a burndown chart. The work covered device setup, sensor data preparation, analysis, two prediction models and final documentation.")
+    body(doc, "This project adopted Scrum, an Agile framework, to develop a temperature trend forecasting system based on a Raspberry Pi and Python. Soil moisture is monitored as an input feature and is not predicted. Scrum provided a single time-boxed sprint, clear roles, backlog artifacts and a burndown chart. The work covered device setup, sensor data preparation, analysis, two prediction models and final documentation.")
 
     heading(doc, "1.1 Sprint Plan", level=1)
-    body(doc, "The project was planned as one two-week sprint with ten working days. The sprint goal was to build the sensor data pipeline and deliver temperature trend forecasts together with a documented report. In this solo project, the Product Owner, Scrum Master and Developer roles were handled by the same student.")
+    body(doc, "The project was planned as one sprint of ten working days. The sprint goal was to build the sensor data pipeline and deliver temperature trend forecasts together with a documented report. In this solo project, the Product Owner, Scrum Master and Developer roles were handled by the same student.")
 
     heading(doc, "1.2 Product Backlog", level=1)
     body(doc, "Requirements were written as user stories in the form As a role, I want a capability, so that a value is achieved. Table 1.1 lists the product backlog with story points and responsible role.")
     backlog_rows = [
-        ["US-01", "Define clear user stories so that requirements are captured.", "2", "Product Owner"],
-        ["US-02", "Plan the one sprint and backlog so that progress can be tracked.", "2", "Scrum Master"],
-        ["US-03", "Set up a Git repository so that code is version controlled.", "3", "Developer"],
-        ["US-04", "Set up the Raspberry Pi OS and peripherals.", "3", "Developer"],
-        ["US-05", "Connect and calibrate the soil moisture sensor.", "3", "Developer"],
-        ["US-06", "Obtain two days of readings or a public dataset.", "5", "Developer"],
-        ["US-07", "Denoise and normalize the data for modeling.", "3", "Developer"],
-        ["US-08", "Compute statistics and draw time-series plots.", "2", "Developer"],
-        ["US-09", "Build a linear regression 12-hour forecast.", "3", "Developer"],
-        ["US-10", "Build a lightweight LSTM forecast.", "5", "Developer"],
-        ["US-11", "Compare model prediction performance.", "2", "Developer"],
-        ["US-12", "Prepare report, burndown chart and demo video.", "5", "Product Owner"],
+        ["US-01", "As a project owner, I want clear user stories so that project requirements are captured.", "2", "Product Owner"],
+        ["US-02", "As a Scrum Master, I want a one-sprint plan and backlog so that progress can be tracked.", "2", "Scrum Master"],
+        ["US-03", "As a developer, I want a Git repository so that code is managed and collaboration is recorded.", "3", "Developer"],
+        ["US-04", "As a developer, I want to set up the Raspberry Pi OS and peripherals so that the device is ready.", "3", "Developer"],
+        ["US-05", "As a developer, I want to connect and calibrate the soil moisture sensor so that readings are valid.", "3", "Developer"],
+        ["US-06", "As a developer, I want two days of readings or a public dataset so that model input is available.", "5", "Developer"],
+        ["US-07", "As a developer, I want denoising and normalization so that data is ready for modeling.", "3", "Developer"],
+        ["US-08", "As a developer, I want descriptive statistics and plots so that data characteristics are clear.", "2", "Developer"],
+        ["US-09", "As a developer, I want a ridge regression forecast so that a baseline 12-hour prediction is available.", "3", "Developer"],
+        ["US-10", "As a developer, I want a lightweight LSTM forecast so that periodic patterns are captured.", "5", "Developer"],
+        ["US-11", "As a developer, I want to compare model performance so that prediction quality can be judged.", "2", "Developer"],
+        ["US-12", "As a project owner, I want the report, burndown chart and demo video so that the project can be submitted.", "5", "Product Owner"],
     ]
     add_table(doc, ["ID", "User Story", "Story Points", "Role"], backlog_rows)
 
@@ -305,7 +340,7 @@ def main() -> None:
     bullet(doc, "Set up a Raspberry Pi device with keyboard, mouse, display and soil moisture sensor.")
     bullet(doc, "Collect temperature, humidity and soil moisture readings, or use a public dataset when collection is not feasible.")
     bullet(doc, "Apply denoising and normalization before modeling.")
-    bullet(doc, "Build a linear regression baseline and a lightweight LSTM forecast for temperature trends.")
+    bullet(doc, "Build a ridge regression baseline and a lightweight LSTM forecast for temperature trends.")
     bullet(doc, "Evaluate both models with error metrics and document the full process in a report.")
     heading(doc, "2.3 Project Management", level=1)
     body(doc, "Figure 2.1 shows the public GitHub repository created for this project. The repository stores the Python pipeline, processed data, documentation and version history.")
@@ -314,6 +349,7 @@ def main() -> None:
     heading(doc, "3 HARDWARE AND CIRCUIT CONNECTION")
     heading(doc, "3.1 Overview of System Hardware", level=1)
     body(doc, "The system uses a Raspberry Pi 5 with 2 GB RAM as the main controller. Peripherals include a 7 inch HDMI display, a wired keyboard and mouse, a microSD card and a power supply. The sensing part is an FC-28 soil moisture probe placed in a potted plant. The kit also contained an active buzzer, a pushbutton, two LEDs, resistors, jumper wires and a breadboard, but only the sensor probe was wired for this demo.")
+    add_figure(doc, "fig_board.jpg", "Figure 3.1 Raspberry Pi 5 board with heatsink")
     heading(doc, "3.2 Soil Moisture Sensor Description", level=1)
     body(doc, "The FC-28 probe contains two parallel metal electrodes. Soil water changes the resistance between the electrodes, and the module converts this change into an output level. The module provides an analog output and a digital output. The digital output switches when the onboard potentiometer threshold is crossed. The analog output requires an analog to digital converter, which was not available for this project, so the digital level was used for threshold detection.")
     heading(doc, "3.3 Circuit Connection", level=1)
@@ -324,14 +360,19 @@ def main() -> None:
         ["Sensor DO", "GPIO17, Pin 11", "Digital moisture level"],
     ]
     add_table(doc, ["Component Pin", "Raspberry Pi Pin", "Purpose"], wiring_rows)
-    body(doc, "Figure 3.1 shows the wiring between the sensor and the Raspberry Pi GPIO header.")
-    add_figure(doc, "fig_wiring_placeholder.png", "Figure 3.1 Sensor to Raspberry Pi wiring diagram")
+    body(doc, "Figure 3.2 shows the wiring between the sensor and the Raspberry Pi GPIO header.")
+    add_figure(doc, "fig_wiring_placeholder.png", "Figure 3.2 Sensor to Raspberry Pi wiring diagram")
+    add_figure(doc, "fig_wiring_photo.jpg", "Figure 3.3 Board, sensor module and probe connected for the demo")
+    add_figure(doc, "fig_terminal_test.jpg", "Figure 3.4 Terminal reading False when dry and True when the probe is moist")
+    add_figure(doc, "fig_dry_state.jpg", "Figure 3.5 Probe in the potted plant before watering, dry level")
+    add_figure(doc, "fig_wet_state.jpg", "Figure 3.6 Probe after watering, moist level")
 
     heading(doc, "4 SOFTWARE DEVELOPMENT")
     heading(doc, "4.1 Data Collection", level=1)
-    body(doc, "The Raspberry Pi script reads the sensor digital level every 30 minutes and appends a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. Temperature and relative humidity were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. The soil moisture series is a generated gradual drying curve.")
+    body(doc, "The collection script is configured to read the sensor digital level every 30 minutes and append a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. The final temperature and relative humidity series were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. This dataset is published on the UCI Machine Learning Repository by Candanedo, Feldheim and Derom, 2017. It records indoor household conditions and is not a direct plant microclimate measurement. The soil moisture series is a generated gradual drying curve.")
+    body(doc, "The forecast target is temperature_c. Humidity showed unstable test-window variance and a weak negative baseline R2 in early checks, so temperature was retained as the prediction target. Humidity and soil moisture remain input features.")
     heading(doc, "4.2 Data Preprocessing", level=1)
-    body(doc, "Missing values were filled by time interpolation. Two denoising methods were applied. A median filter removes isolated spikes, and a moving average smooths the remaining short term fluctuation. Each numeric column was then scaled to the zero to one range with min-max normalization.")
+    body(doc, "The pipeline fills any missing values by time interpolation. The final mixed series has no missing values. Two denoising methods were applied. A median filter removes isolated spikes, and a moving average smooths the remaining short term fluctuation. Each numeric column was then scaled to the zero to one range with min-max normalization.")
     heading(doc, "4.3 Descriptive Analysis", level=1)
     body(doc, "Table 4.1 summarizes the cleaned series. Figure 4.1 plots raw and denoised humidity together with temperature. Figure 4.2 shows the normalized series, and Figure 4.3 compares temperature and humidity.")
     stats_rows = []
@@ -346,9 +387,9 @@ def main() -> None:
     add_figure(doc, "fig_normalized.png", "Figure 4.2 Normalized sensor series")
     add_figure(doc, "fig_scatter.png", "Figure 4.3 Temperature versus humidity")
 
-    heading(doc, "4.4 Linear Regression Model", level=1)
-    body(doc, "A multi-step linear regression model was used as the baseline. The input was a sequence of the last 24 samples, and the output covered the next 24 steps, which equals a 12 hour forecast at a 30 minute sampling interval. The model was trained on the earlier portion of the series and tested on the later portion.")
-    add_figure(doc, "fig_regression.png", "Figure 4.4 Linear regression 12-hour temperature forecast")
+    heading(doc, "4.4 Ridge Regression Model", level=1)
+    body(doc, "A ridge regression, which is an L2 regularised linear regression with alpha 1.0, was used as the baseline. The input was a sequence of the last 24 samples, and the output covered the next 24 steps, which equals a 12 hour forecast at a 30 minute sampling interval. The model was trained on the earlier portion of the series and tested on the later portion.")
+    add_figure(doc, "fig_regression.png", "Figure 4.4 Ridge regression 12-hour temperature forecast")
 
     heading(doc, "4.5 LSTM Model", level=1)
     body(doc, "A lightweight LSTM network was used to capture periodic sequence patterns. The network contains one LSTM layer with 16 units and one dense output layer. The same 24 sample input window and 24 step forecast horizon were used. Figure 4.5 shows the training and validation loss, and Figure 4.6 shows the LSTM forecast.")
@@ -356,26 +397,29 @@ def main() -> None:
     add_figure(doc, "fig_lstm.png", "Figure 4.6 LSTM 12-hour temperature forecast")
 
     heading(doc, "4.6 Model Evaluation", level=1)
-    body(doc, "Models were evaluated with mean absolute error, root mean square error and R2 on the held out test window. Table 4.2 lists the metrics, and Figure 4.7 compares both forecasts against the ground truth on the last test window.")
+    body(doc, "Models were evaluated with mean absolute error, root mean square error and R2 on the held out test window. A persistence baseline repeats the last observed value for the whole horizon. Table 4.2 lists the metrics, and Figure 4.7 compares the forecasts against the ground truth on the last test window.")
     metric_rows = [
-        ["Linear Regression", f"{metrics['linear_regression']['MAE']:.3f}", f"{metrics['linear_regression']['RMSE']:.3f}", f"{metrics['linear_regression']['R2']:.3f}"],
+        ["Ridge Regression", f"{metrics['ridge_regression']['MAE']:.3f}", f"{metrics['ridge_regression']['RMSE']:.3f}", f"{metrics['ridge_regression']['R2']:.3f}"],
+        ["Persistence", f"{metrics['persistence']['MAE']:.3f}", f"{metrics['persistence']['RMSE']:.3f}", f"{metrics['persistence']['R2']:.3f}"],
         ["LSTM", f"{metrics['lstm']['MAE']:.3f}", f"{metrics['lstm']['RMSE']:.3f}", f"{metrics['lstm']['R2']:.3f}"],
     ]
     add_table(doc, ["Model", "MAE", "RMSE", "R2"], metric_rows)
     add_figure(doc, "fig_model_comparison.png", "Figure 4.7 Model comparison on the last test window")
-    body(doc, "The LSTM reaches a lower RMSE and a higher R2 than the regression baseline, while the regression has a slightly lower MAE. The LSTM captures the daily periodic fluctuation, and both models would benefit from a longer and more variable real world dataset.")
+    body(doc, "The LSTM is close to the persistence baseline on RMSE and R2, and its MAE is higher. The ridge regression is below the persistence baseline on all three metrics. The present data and features do not provide strong evidence that either model has learned the daily periodic cycle. Both models would benefit from a longer and more variable real world dataset.")
 
     heading(doc, "4.7 Challenges and Potential Improvements", level=1)
     bullet(doc, "The soil sensor was shared with another student, so fixed hardware testing time was limited.")
     bullet(doc, "No analog to digital converter was available, which restricted the sensor to digital threshold output.")
     bullet(doc, "The device loses power at night, so long continuous readings could not be collected on site.")
-    bullet(doc, "The current series is short, and a small LSTM can overfit when data is limited.")
+    bullet(doc, "The current series is short, which limits how well a small LSTM can generalise.")
     bullet(doc, "Future work could collect analog moisture values over several days, add outdoor temperature and humidity features, tune model hyperparameters, and connect an automatic watering actuator.")
 
     heading(doc, "Appendix A. Commit History")
+    body(doc, "The list below reflects the commits present when this report was generated. The final report refresh commit itself cannot appear in this list.", indent=False)
     add_commit_history(doc)
 
-    heading(doc, "Appendix B. Source Code")
+    heading(doc, "Appendix B. Core Pipeline Source Code")
+    body(doc, "The files below are the core pipeline source code under src. Build and video assembly scripts are kept under scripts in the repository.", indent=False)
     for code_file in sorted(SRC.glob("*.py")):
         add_code(doc, code_file)
 

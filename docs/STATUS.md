@@ -8,7 +8,7 @@
 - 学生 黄宇帆（Huang Yufan），NUIST ID 与 SETU ID 均为 20119455，学校邮箱 202583890010@nuist.edu.cn，封面 Email 填这个。
 - GitHub 账号 huangyufan-nuist（绑学校账号，弃用旧号 huang-723）。远程仓库 https://github.com/huangyufan-nuist/ProjectSem3_2025 ，Public，已推送 main，提交历史见报告 Appendix A。全部提交作者与提交者已统一为 Huang Yufan / 202583890010@nuist.edu.cn。本机 git 走系统代理 127.0.0.1:7892（仓库级 http.proxy/https.proxy），旧 huang-723 凭据已从凭据管理器清除，gh CLI 未安装。仓库主页截图在 docs/figures/fig_repo_placeholder.png。
 - B 站演示视频 https://www.bilibili.com/video/BV1dmCCz3EY9/ ，已上线，链接回填报告封面 Demo Video URL。
-- 封面 Project Period: 04 Dec 2026 to 18 Dec 2026，封面日期 18 / 12 / 2026。
+- 封面 Project Period: 07 Dec 2026 to 18 Dec 2026，封面日期 18 / 12 / 2026。燃尽簿排十个工作日 07 至 18 Dec，周末不排期。
 
 ## 已完成
 
@@ -16,7 +16,7 @@
 - 仓库骨架与全部 Python 管线就绪，最终跑 mixed 数据。
 - Excel 燃尽簿含 Product Backlog 12 条用户故事、Sprint Backlog、燃尽表和折线图。
 - 英文报告 report.docx 与 report.pdf 生成，附录 B 收录全部源码，Appendix A 自动读取 git log --oneline。
-- 最终指标 Linear Regression MAE 0.967，RMSE 1.426，R2 0.299。LSTM MAE 1.022，RMSE 1.273，R2 0.441。
+- 最终指标 Persistence MAE 0.910，RMSE 1.277，R2 0.438。Ridge MAE 0.967，RMSE 1.426，R2 0.299。LSTM MAE 1.022，RMSE 1.273，R2 0.441。
 - Raspberry Pi OS 64-bit 已写入 microSD，主机名 piplant，用户名 hyfgg，已配 WiFi 与 SSH。
 
 ## 当前步骤
@@ -44,7 +44,7 @@
 
 混合数据已落地。UCI CSV 缓存在 data/raw/energydata_complete.csv，脚本优先读本地。672 行 14 天 30 分钟。
 最终建模目标定为 temperature_c。湿度和土壤湿度保留为输入特征。
-- Linear Regression Ridge alpha 1.0：MAE 0.967，RMSE 1.426，R2 0.299。
+- Ridge Regression（L2，alpha 1.0）：MAE 0.967，RMSE 1.426，R2 0.299。
 - LSTM 16 单元：MAE 1.022，RMSE 1.273，R2 0.441。
 - 诊断记录：湿度目标受训练到测试水平漂移影响 R2 为负，测试窗湿度 std 仅 1.39，朴素末值基线 R2 也为负。温度日周期强，结果可用。
 - 报告 4.4 至 4.7 已改为温度预报措辞，指标表与图已刷新，正文无中文。
@@ -54,7 +54,7 @@
 - 上电单次电平测试通过，干 False 湿 True。素材归档完成，两段对比视频加六张实拍图。
 - 远程仓库已建并推送 main，仓库主页截图 fig_repo_placeholder.png。
 - 全英文接线图 build_wiring_figure.py 生成，三线 Pin1 3.3V/VCC、Pin6 GND/GND、Pin11 GPIO17/DO，AO 不接。
-- 封面字段已填：Name Huang Yufan，NUIST/SETU ID 20119455，Email 202583890010@nuist.edu.cn，GitHub URL，Demo Video URL，Project Period 04 Dec 2026 to 18 Dec 2026，日期 18 / 12 / 2026。
+- 封面字段已填：Name Huang Yufan，NUIST/SETU ID 20119455，Email 202583890010@nuist.edu.cn，GitHub URL，Demo Video URL，Project Period 07 Dec 2026 to 18 Dec 2026，日期 18 / 12 / 2026。
 - 演示视频已传 B 站，成片 图片视频素材\ProjectSem3_2025_Demo_final_sub.mp4，6 分 16 秒，1920x1080，h264 + aac，英文旁白配英文字幕。无字幕版 ProjectSem3_2025_Demo_final.mp4。
 - 视频编排 scripts/build_final_video.py，字幕 scripts/build_subtitles.py（faster-whisper small，CPU int8，SRT 在 docs/video_build，gitignore），报告截图 scripts/build_report_shots.py，静态表图 scripts/build_still_frames.py。
 - Appendix A 由 build_report.py 自动读取 git log --oneline 写入。
@@ -76,3 +76,13 @@
 - 燃尽簿 docs\burndown.xlsx
 - 内部说明 docs\guide_zh.md，docs\checklist.md，docs\video_script.md
 - 管线命令见 scripts\run_pipeline.ps1
+
+## 二轮核查修订（2026-12-13）
+
+- 燃尽簿改为十个工作日 07 至 18 Dec，剔除周末；Actual hours 标注为复盘估算值，Actual Remaining 由任务复盘工时累计推导，与图同源；Story 与任务估算合计对齐为 42；Estimated 理想线 Day10 归 0。
+- evaluate.py 新增 persistence 朴素基线，模型输出键 ridge_regression / persistence / lstm。复算：persistence MAE 0.910 RMSE 1.277 R2 0.438，ridge 0.967 1.426 0.299，lstm 1.022 1.273 0.441。报告结论收紧为 LSTM 仅在 RMSE/R2 微弱接近基线，Ridge 低于基线，现有数据不足以证明学到日周期。
+- 报告补五张实物照片（板照、接线全景、终端干湿电平、干态盆栽、湿态浇水），编号 Figure 3.1 至 3.6。
+- 模型正名 Ridge Regression（L2，alpha 1.0）；预测目标统一为 temperature_c，湿度与土壤湿度仅作输入特征；用户故事补全 As a / I want / so that 句式。
+- 依赖分层：电脑侧、可选构建侧、Pi 侧；tensorflow 与 gpiozero 加平台标记；requirements 补 pymupdf、faster-whisper、Pillow、python-docx。
+- PDF 由 scripts/add_pdf_page_numbers.py 用 PyMuPDF 静态绘制页码；convert_pdf.ps1 更新目录域后回写 docx。
+- 保留不改：演示视频不重录不改字幕；封面标题沿用模板原题；仓库名保留 ProjectSem3_2025；土壤湿度连续值为脚本生成曲线，温湿度取自 UCI 公开数据集，报告已如实标注。

@@ -101,7 +101,7 @@ python scripts/build_report.py
 powershell -ExecutionPolicy Bypass -File scripts/convert_pdf.ps1
 ```
 
-当前 mixed 数据结果如下。Linear Regression MAE 0.967，RMSE 1.426，R2 0.299。LSTM MAE 1.022，RMSE 1.273，R2 0.441。温度 mean 19.94，std 1.618，min 16.814，median 19.774，max 23.669。湿度 mean 41.09，std 2.65，min 34.981，median 40.728，max 48.533。土壤湿度 mean 34.616，std 15.741，min 16.597，median 28.856，max 78.405。
+当前 mixed 数据结果如下。Persistence 基线 MAE 0.910，RMSE 1.277，R2 0.438。Ridge Regression MAE 0.967，RMSE 1.426，R2 0.299。LSTM MAE 1.022，RMSE 1.273，R2 0.441。温度 mean 19.94，std 1.618，min 16.814，median 19.774，max 23.669。湿度 mean 41.09，std 2.65，min 34.981，median 40.728，max 48.533。土壤湿度 mean 34.616，std 15.741，min 16.597，median 28.856，max 78.405。
 
 ## 五、树莓派实操步骤
 

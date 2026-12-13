@@ -1,3 +1,4 @@
 Model,MAE,RMSE,R2
-Linear Regression,0.967,1.426,0.299
+Ridge Regression,0.967,1.426,0.299
+Persistence,0.91,1.277,0.438
 LSTM,1.022,1.273,0.441

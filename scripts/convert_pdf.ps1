@@ -14,8 +14,17 @@ try {
     $doc = $word.Documents.Open($docxResolved)
     foreach ($toc in $doc.TablesOfContents) { $toc.Update() }
     $doc.Fields.Update() | Out-Null
+    foreach ($sec in $doc.Sections) {
+        $footer = $sec.Footers.Item(1)
+        $footer.Range.Text = ""
+        $footer.Range.ParagraphFormat.Alignment = 1
+        $footer.Range.Fields.Add($footer.Range, 33) | Out-Null
+        $footer.Range.Fields.Update() | Out-Null
+    }
+    $doc.Save()
     $doc.SaveAs([ref]$pdfResolved, [ref]17)
     $doc.Close($false)
+    & python "$PSScriptRoot\add_pdf_page_numbers.py"
     Write-Host "PDF saved: $pdfResolved"
 }
 finally {
