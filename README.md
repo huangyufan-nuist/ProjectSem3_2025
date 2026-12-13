@@ -18,8 +18,16 @@ managed with a single sprint of ten working days.
 
 ## Setup
 
+Computer side, for the pipeline, models, figures and report:
+
 ```
 pip install -r requirements.txt
+```
+
+Raspberry Pi side, for sensor GPIO access only:
+
+```
+pip install -r requirements-pi.txt
 ```
 
 ## Run the pipeline

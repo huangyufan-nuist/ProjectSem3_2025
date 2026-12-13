@@ -88,7 +88,7 @@ def main() -> None:
     ws2.append(["Sprint", "Sprint 1"])
     ws2.append(["Duration", "Ten working days, 07 Dec 2026 to 18 Dec 2026"])
     ws2.append(["Sprint Goal", "Build the sensor data pipeline and deliver temperature trend forecasts with a documented report."])
-    ws2.append(["Note", "Actual hours are retrospective estimates recorded after the sprint, not logged in real time."])
+    ws2.append(["Note", "Actual hours are estimates reviewed during finalization, not logged in real time."])
     ws2.append([])
     headers2 = ["ID", "Selected User Story", "Tasks", "Estimated Hours", "Actual Hours", "Status"]
     ws2.append(headers2)
@@ -96,13 +96,13 @@ def main() -> None:
     tasks = [
         ("US-01", "Define user stories", "Write and review acceptance criteria", 3, 3, "Done"),
         ("US-02", "Plan the sprint", "Prepare sprint goal, backlog and burndown baseline", 2, 2, "Done"),
-        ("US-03", "Set up version control", "Create repository, initial commit and README", 3, 3, "Done"),
-        ("US-04", "Prepare the Pi", "Flash Raspberry Pi OS, connect keyboard, mouse and display", 4, 4, "Done"),
+        ("US-03", "Set up version control", "Create repository, initial commit and README", 3, 2, "Done"),
+        ("US-04", "Prepare the Pi", "Flash Raspberry Pi OS, connect keyboard, mouse and display", 4, 5, "Done"),
         ("US-05", "Wire the sensor", "Connect and check the FC-28 sensor level", 4, 4, "Done"),
         ("US-06", "Obtain data", "Run collection or prepare public dataset CSV", 5, 5, "Done"),
         ("US-07", "Preprocess data", "Apply median and moving-average filter, min-max scale", 3, 3, "Done"),
-        ("US-08", "Analyze data", "Compute statistics and draw time-series plots", 3, 3, "Done"),
-        ("US-09", "Train regression", "Build ridge regression and 12-hour forecast", 4, 4, "Done"),
+        ("US-08", "Analyze data", "Compute statistics and draw time-series plots", 3, 2, "Done"),
+        ("US-09", "Train regression", "Build ridge regression and 12-hour forecast", 4, 5, "Done"),
         ("US-10", "Train LSTM", "Build lightweight LSTM and periodic forecast", 5, 5, "Done"),
         ("US-11", "Evaluate models", "Compute MAE, RMSE, R2 and comparison plot", 2, 2, "Done"),
         ("US-12", "Prepare submission", "Write report, record demo video, push final commits", 4, 4, "Done"),

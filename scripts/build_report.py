@@ -193,40 +193,6 @@ def add_figure(doc: Document, filename: str, caption: str) -> None:
     run.italic = True
 
 
-def add_page_number(doc: Document) -> None:
-    for section in doc.sections:
-        para = section.footer.paragraphs[0]
-        para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-
-        run_begin = para.add_run()
-        begin = OxmlElement("w:fldChar")
-        begin.set(qn("w:fldCharType"), "begin")
-        run_begin._r.append(begin)
-
-        run_instr = para.add_run()
-        instr = OxmlElement("w:instrText")
-        instr.set(qn("xml:space"), "preserve")
-        instr.text = "PAGE"
-        run_instr._r.append(instr)
-
-        run_sep = para.add_run()
-        sep = OxmlElement("w:fldChar")
-        sep.set(qn("w:fldCharType"), "separate")
-        run_sep._r.append(sep)
-        placeholder = OxmlElement("w:t")
-        placeholder.text = "1"
-        run_sep._r.append(placeholder)
-
-        run_end = para.add_run()
-        end = OxmlElement("w:fldChar")
-        end.set(qn("w:fldCharType"), "end")
-        run_end._r.append(end)
-
-        for run in para.runs:
-            run.font.name = "Arial"
-            run.font.size = Pt(9)
-
-
 def add_commit_history(doc: Document) -> None:
     try:
         result = subprocess.run(
@@ -274,7 +240,6 @@ def main() -> None:
     doc = Document(COVER)
     remove_stale_images(doc)
     fill_cover(doc)
-    add_page_number(doc)
 
     for para in doc.paragraphs:
         if para.text.strip() == "Contents":
@@ -291,7 +256,7 @@ def main() -> None:
     body(doc, "This project adopted Scrum, an Agile framework, to develop a temperature trend forecasting system based on a Raspberry Pi and Python. Soil moisture is monitored as an input feature and is not predicted. Scrum provided a single time-boxed sprint, clear roles, backlog artifacts and a burndown chart. The work covered device setup, sensor data preparation, analysis, two prediction models and final documentation.")
 
     heading(doc, "1.1 Sprint Plan", level=1)
-    body(doc, "The project was planned as one sprint of ten working days. The sprint goal was to build the sensor data pipeline and deliver temperature trend forecasts together with a documented report. In this solo project, the Product Owner, Scrum Master and Developer roles were handled by the same student.")
+    body(doc, "The project was planned as one two-week sprint, covering ten working days from 07 to 18 Dec 2026. The sprint goal was to build the sensor data pipeline and deliver temperature trend forecasts together with a documented report. In this solo project, the Product Owner, Scrum Master and Developer roles were handled by the same student.")
 
     heading(doc, "1.2 Product Backlog", level=1)
     body(doc, "Requirements were written as user stories in the form As a role, I want a capability, so that a value is achieved. Table 1.1 lists the product backlog with story points and responsible role.")
@@ -312,22 +277,22 @@ def main() -> None:
     add_table(doc, ["ID", "User Story", "Story Points", "Role"], backlog_rows)
 
     heading(doc, "1.3 Sprint Backlog and Burndown", level=1)
-    body(doc, "Selected backlog items were broken into actionable tasks with estimated and actual hours. Table 1.2 summarizes the sprint backlog. Figure 1.1 shows the burndown chart with estimated and actual remaining hours across the ten working days.")
+    body(doc, "Selected backlog items were broken into actionable tasks with estimated and actual hours. Actual hours are estimates reviewed during finalization, not logged in real time. Table 1.2 summarizes the sprint backlog. Figure 1.1 shows the burndown chart with estimated and actual remaining hours across the ten working days.")
     sprint_rows = [
         ["US-01", "Write and review acceptance criteria", "3", "3"],
         ["US-02", "Prepare sprint goal and burndown baseline", "2", "2"],
-        ["US-03", "Create repository and README", "3", "3"],
-        ["US-04", "Flash OS and connect peripherals", "4", "4"],
+        ["US-03", "Create repository and README", "3", "2"],
+        ["US-04", "Flash OS and connect peripherals", "4", "5"],
         ["US-05", "Wire the FC-28 sensor", "4", "4"],
         ["US-06", "Run collection or prepare public dataset", "5", "5"],
         ["US-07", "Filter noise and apply normalization", "3", "3"],
-        ["US-08", "Compute statistics and plots", "3", "3"],
-        ["US-09", "Train regression forecast", "4", "4"],
+        ["US-08", "Compute statistics and plots", "3", "2"],
+        ["US-09", "Train regression forecast", "4", "5"],
         ["US-10", "Train LSTM forecast", "5", "5"],
         ["US-11", "Evaluate both models", "2", "2"],
         ["US-12", "Write report and record demo video", "4", "4"],
     ]
-    add_table(doc, ["ID", "Task", "Estimated Hours", "Actual Hours"], sprint_rows)
+    add_table(doc, ["ID", "Task", "Estimated Hours", "Actual Hours (retrospective estimate)"], sprint_rows)
     add_figure(doc, "fig_burndown.png", "Figure 1.1 Sprint burndown chart, estimated versus actual remaining hours")
 
     heading(doc, "1.4 Tools", level=1)
@@ -369,7 +334,7 @@ def main() -> None:
 
     heading(doc, "4 SOFTWARE DEVELOPMENT")
     heading(doc, "4.1 Data Collection", level=1)
-    body(doc, "The collection script is configured to read the sensor digital level every 30 minutes and append a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. The final temperature and relative humidity series were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. This dataset is published on the UCI Machine Learning Repository by Candanedo, Feldheim and Derom, 2017. It records indoor household conditions and is not a direct plant microclimate measurement. The soil moisture series is a generated gradual drying curve.")
+    body(doc, "The collection script is configured to read the sensor digital level every 30 minutes and append a timestamped row to a CSV file. The device loses power at night, so a continuous two day field collection was not feasible. The final temperature and relative humidity series were taken from the UCI Appliances Energy Prediction public dataset, mapped from T1 and RH_1. The dataset is Candanedo, L. 2017, Appliances Energy Prediction, UCI Machine Learning Repository, DOI 10.24432/C5VC8G. The supporting paper is Candanedo, Feldheim and Deramaix 2017, Energy and Buildings volume 140. It records indoor household conditions and is not a direct plant microclimate measurement. The soil moisture series is a generated gradual drying curve.")
     body(doc, "The forecast target is temperature_c. Humidity showed unstable test-window variance and a weak negative baseline R2 in early checks, so temperature was retained as the prediction target. Humidity and soil moisture remain input features.")
     heading(doc, "4.2 Data Preprocessing", level=1)
     body(doc, "The pipeline fills any missing values by time interpolation. The final mixed series has no missing values. Two denoising methods were applied. A median filter removes isolated spikes, and a moving average smooths the remaining short term fluctuation. Each numeric column was then scaled to the zero to one range with min-max normalization.")

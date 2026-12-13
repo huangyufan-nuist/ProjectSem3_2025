@@ -165,16 +165,16 @@ def build_quiz() -> None:
     ])
 
     insert_answers(find_paragraph(doc, "A The skills"), [
-        "A refers to the principle that projects are built around motivated individuals who should be trusted.",
+        "A refers to the People not process principle. The skills of the development team are recognized and exploited, and members develop their own ways of working without prescriptive processes.",
     ])
     insert_answers(find_paragraph(doc, "B The software"), [
-        "B refers to the principle that working software is delivered frequently in small increments.",
+        "B refers to the Incremental delivery principle. The software is developed in increments, with the customer specifying the requirements to be included in each increment.",
     ])
     insert_answers(find_paragraph(doc, "C Focus"), [
-        "C refers to the simplicity principle, which means maximizing the amount of work not done and eliminating complexity.",
+        "C refers to the Maintain simplicity principle. Simplicity is kept in both the software and the development process, and complexity is actively eliminated wherever possible.",
     ])
     insert_answers(find_paragraph(doc, "D Expect"), [
-        "D refers to the principle of welcoming changing requirements, even late in development.",
+        "D refers to the Embrace change principle. The system requirements are expected to change, and the system is designed to accommodate those changes.",
     ])
 
     insert_answers(find_paragraph(doc, "Solution:"), [

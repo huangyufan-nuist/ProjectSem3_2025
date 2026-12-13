@@ -1,0 +1,4 @@
+# Raspberry Pi side only: sensor GPIO access.
+# Do not install the computer-side list on the Pi; tensorflow and the
+# model toolchain run on the computer, not on the Pi.
+gpiozero>=1.6
