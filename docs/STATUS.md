@@ -52,11 +52,18 @@
 1. 上电读 GPIO17 单次电平，已通过，干 False 湿 True。
 2. 盆栽拍照与素材归档，已完成。素材目录 C:\Users\hyfgg\Desktop\学期大作业\图片视频素材，两段对比视频加六张实拍图。用户决定不补整机全貌照，保留排针特写图，后续在图上标注针脚对应关系。
 3. GitHub 建远程仓库，push，截图替换 fig_repo_placeholder.png。已完成。
-4. 接线实物照替换 fig_wiring_placeholder.png，用排针特写加标注图。
-5. 填封面 Name、Email、GitHub URL、视频 URL、日期。
-6. 录 10 分钟以内演示视频传 Bilibili，链接回填封面。两段对比视频可剪入。
+4. 接线图已完成。全英文原理图由 scripts/build_wiring_figure.py 生成，覆盖 fig_wiring_placeholder.png，三线对应 Pin1 3.3V/VCC、Pin6 GND/GND、Pin11 GPIO17/DO，AO 不接。
+5. 填封面 Name、Email、GitHub URL、视频 URL、日期。Name=Huang Yufan，Email=202583890010@nuist.edu.cn，GitHub URL=https://github.com/huangyufan-nuist/ProjectSem3_2025。
+6. 录 10 分钟以内演示视频传 Bilibili，链接回填封面。素材与分镜清单见 docs/video_materials.md。待补录屏：Excel 翻页、代码目录与脚本、CSV 前几行、GitHub 滚动、报告封面目录。两段对比视频已改名 干燥状态.mp4 / 湿润状态.mp4。本机无 ffmpeg，云端工具不拼片，成片用剪映等桌面编辑器。
 7. 最后一次提交后执行 git log --oneline，贴进 Appendix A。
 8. 重新生成 docx 与 PDF，核对目录、图表、无中文、指标一致，数据源措辞如实。
+
+## 报告待修正（最终核对阶段）
+
+- 3.3 接线表列了 Buzzer GPIO27 Pin13、Button GPIO22 Pin15，实际蜂鸣器和按钮都未接，需删这两行，只保留传感器三线。
+- 3.1 概述把 buzzer、button、LED 列为配套器材的措辞需核对，未接的不能写成已连接。
+- docs/video_script.md 仍有湿度目标和旧模型措辞，录视频前按 temperature_c 目标与现有指标对齐。
+- wiring_guide.png、pin_diagram.png 含中文，仅作中文上手指南用，不进报告；报告图统一用英文图。
 
 ## 待向老师确认
 
