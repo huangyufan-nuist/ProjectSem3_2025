@@ -20,7 +20,7 @@ SRC = ROOT / "src"
 
 PLACEHOLDERS = {
     "Name:": " Huang Yufan",
-    "NUIST": " 20119455",
+    "NUIST": " 202583890010",
     "SETU ID:": " 20119455",
     "Email:": " 202583890010@nuist.edu.cn",
     "GitHub URL:": " https://github.com/huangyufan-nuist/ProjectSem3_2025",
@@ -254,6 +254,7 @@ def main() -> None:
             break
 
     stats = pd.read_csv(PROCESSED / "descriptive_stats.csv", index_col=0)
+    clean_desc = pd.read_csv(PROCESSED / "clean.csv").describe()
     with open(PROCESSED / "model_metrics.json") as f:
         metrics = json.load(f)
 
@@ -349,10 +350,11 @@ def main() -> None:
     body(doc, "Table 4.1 summarizes the cleaned series. Figure 4.1 plots raw and denoised humidity together with temperature. Figure 4.2 shows the normalized series, and Figure 4.3 compares temperature and humidity.")
     stats_rows = []
     for idx, row in stats.iterrows():
+        d = clean_desc[idx]
         stats_rows.append([
             STATS_LABELS.get(idx, idx),
-            f"{row['mean']:.2f}", f"{row['std']:.2f}", f"{row['min']:.2f}",
-            f"{row['median']:.2f}", f"{row['max']:.2f}", int(row["missing"]),
+            f"{d['mean']:.2f}", f"{d['std']:.2f}", f"{d['min']:.2f}",
+            f"{d['50%']:.2f}", f"{d['max']:.2f}", int(row["missing"]),
         ])
     add_table(doc, ["Variable", "Mean", "Std", "Min", "Median", "Max", "Missing"], stats_rows)
     add_figure(doc, "fig_timeseries.png", "Figure 4.1 Temperature and humidity over time")

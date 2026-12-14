@@ -16,7 +16,7 @@
 
 1. 准备好以下信息，填进报告封面。
    - Name，建议填拼音 Huang Yufan。
-   - NUIST ID，学号 20119455。
+   - NUIST ID，学号 202583890010。
    - SETU ID，20119455。
    - Email，学校或常用邮箱。
    - GitHub URL，建仓后回填。
