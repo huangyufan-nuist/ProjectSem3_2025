@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE_DIR = ROOT.parent
 OUT_DIR = ROOT / "docs"
 
-ID = "20119455"
+ID = "NUIST 202583890010 / SETU 20119455"
 NAME = "Huang Yufan"
 FONT = "Times New Roman"
 
