@@ -6,9 +6,11 @@ managed with a single two-week sprint of ten working days.
 ## Structure
 
 - `src/collect_sensor.py` reads the FC-28 soil moisture sensor on the Pi and logs CSV.
+- `src/config.py` holds paths, target column, features, sequence length, forecast horizon and random seed.
 - `src/prepare_dataset.py` builds a unified CSV from local collection, a public UCI dataset, or simulated data.
 - `src/preprocess.py` applies median and moving-average denoising and min-max normalization.
 - `src/analyze.py` computes descriptive statistics and draws time-series plots.
+- `src/dataset.py` builds shared sliding-window samples from the normalized series.
 - `src/model_regression.py` builds a multi-step ridge regression forecast.
 - `src/model_lstm.py` builds a lightweight LSTM forecast.
 - `src/evaluate.py` compares the ridge model, a persistence baseline and the LSTM with MAE, RMSE and R2.
