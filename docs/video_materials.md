@@ -20,7 +20,7 @@
 
 | File | Content | Used in segment |
 | --- | --- | --- |
-| fig_repo_placeholder.png | GitHub repository home page | 9 Repository |
+| fig_repo.png | GitHub repository home page | 9 Repository |
 | fig_wiring_placeholder.png | English wiring diagram | 3 Hardware |
 | fig_burndown.png | Burndown chart | 2 Agile |
 | fig_timeseries.png | Temperature and humidity over time | 5 Analysis |

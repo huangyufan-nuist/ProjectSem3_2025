@@ -51,7 +51,7 @@ python src/collect_sensor.py --once
 
 ## 第三组 替换报告占位图
 
-8. 仓库页面截图。包含目录结构和文件列表，保存为 docs/figures/fig_repo_placeholder.png，直接覆盖现有占位图。
+8. 仓库页面截图。包含目录结构和文件列表，保存为 docs/figures/fig_repo.png。
 9. 树莓派接线实物照片。探针插入盆栽，面包板线序清楚，光线充足，保存为 docs/figures/fig_wiring_placeholder.png，覆盖占位图。
 10. 如果后面改了代码或图表，重新跑管线和报告生成命令，保证附录 B 源码和仓库里的代码一致。
 

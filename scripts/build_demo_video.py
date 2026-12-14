@@ -29,7 +29,7 @@ STILL = FIG / "stills"
 
 SEGMENTS = [
     {"kind": "title", "title": "1. Opening", "subtitle": "Raspberry Pi moisture sensor project", "dur": 4},
-    {"kind": "image", "src": FIG / "fig_repo_placeholder.png", "dur": 6},
+    {"kind": "image", "src": FIG / "fig_repo.png", "dur": 6},
     {"kind": "image", "src": MAT / "微信图片_20261213132513_40_14.jpg", "dur": 6},
 
     {"kind": "title", "title": "2. Agile Process", "subtitle": "Scrum sprint, backlog and burndown", "dur": 4},
@@ -67,7 +67,7 @@ SEGMENTS = [
     {"kind": "title", "title": "8. Challenges and Improvements", "subtitle": "Report section to be added", "dur": 4},
 
     {"kind": "title", "title": "9. Repository and Commit History", "subtitle": "GitHub ProjectSem3_2025", "dur": 4},
-    {"kind": "image", "src": FIG / "fig_repo_placeholder.png", "dur": 6},
+    {"kind": "image", "src": FIG / "fig_repo.png", "dur": 6},
 
     {"kind": "title", "title": "10. Closing", "subtitle": "Report cover to be added", "dur": 4},
 ]

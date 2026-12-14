@@ -22,7 +22,7 @@ SEGMENTS = [
         "audio": "1. Opening.m4a",
         "clips": [
             {"kind": "title", "title": "1. Opening", "subtitle": "Raspberry Pi moisture sensor project"},
-            {"kind": "image", "src": FIG / "fig_repo_placeholder.png"},
+            {"kind": "image", "src": FIG / "fig_repo.png"},
             {"kind": "image", "src": MAT / "微信图片_20261213132513_40_14.jpg"},
         ],
     },
@@ -93,7 +93,7 @@ SEGMENTS = [
         "audio": "9. Repository and Commit History.m4a",
         "clips": [
             {"kind": "title", "title": "9. Repository and Commit History", "subtitle": "GitHub ProjectSem3_2025"},
-            {"kind": "image", "src": FIG / "fig_repo_placeholder.png"},
+            {"kind": "image", "src": FIG / "fig_repo.png"},
         ],
     },
     {

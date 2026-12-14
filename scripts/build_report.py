@@ -316,7 +316,7 @@ def main() -> None:
     bullet(doc, "Evaluate both models with error metrics and document the full process in a report.")
     heading(doc, "2.3 Project Management", level=1)
     body(doc, "Figure 2.1 shows the public GitHub repository created for this project. The repository stores the Python pipeline, processed data, documentation and version history.")
-    add_figure(doc, "fig_repo_placeholder.png", "Figure 2.1 GitHub repository overview")
+    add_figure(doc, "fig_repo.png", "Figure 2.1 Public GitHub repository page")
 
     heading(doc, "3 HARDWARE AND CIRCUIT CONNECTION")
     heading(doc, "3.1 Overview of System Hardware", level=1)
@@ -387,7 +387,7 @@ def main() -> None:
     bullet(doc, "Future work could collect analog moisture values over several days, add outdoor temperature and humidity features, tune model hyperparameters, and connect an automatic watering actuator.")
 
     heading(doc, "Appendix A. Commit History")
-    body(doc, "The list below reflects the commits present when this report was generated. The final report refresh commit itself cannot appear in this list.", indent=False)
+    body(doc, "The list below lists the commits in the repository at the time this report was generated.", indent=False)
     add_commit_history(doc)
 
     heading(doc, "Appendix B. Core Pipeline Source Code")

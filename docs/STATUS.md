@@ -6,7 +6,7 @@
 
 - 项目名 Raspberry Pi Plant Moisture Sensor Prediction。
 - 学生 黄宇帆（Huang Yufan），NUIST ID 与 SETU ID 均为 20119455，学校邮箱 202583890010@nuist.edu.cn，封面 Email 填这个。
-- GitHub 账号 huangyufan-nuist（绑学校账号，弃用旧号 huang-723）。远程仓库 https://github.com/huangyufan-nuist/ProjectSem3_2025 ，Public，已推送 main，提交历史见报告 Appendix A。全部提交作者与提交者已统一为 Huang Yufan / 202583890010@nuist.edu.cn。本机 git 走系统代理 127.0.0.1:7892（仓库级 http.proxy/https.proxy），旧 huang-723 凭据已从凭据管理器清除，gh CLI 未安装。仓库主页截图在 docs/figures/fig_repo_placeholder.png。
+- GitHub 账号 huangyufan-nuist（绑学校账号，弃用旧号 huang-723）。远程仓库 https://github.com/huangyufan-nuist/ProjectSem3_2025 ，Public，已推送 main，提交历史见报告 Appendix A。全部提交作者与提交者已统一为 Huang Yufan / 202583890010@nuist.edu.cn。本机 git 走系统代理 127.0.0.1:7892（仓库级 http.proxy/https.proxy），旧 huang-723 凭据已从凭据管理器清除，gh CLI 未安装。仓库主页截图在 docs/figures/fig_repo.png。
 - B 站演示视频 https://www.bilibili.com/video/BV1dmCCz3EY9/ ，已上线，链接回填报告封面 Demo Video URL。
 - 封面 Project Period: 07 Dec 2026 to 18 Dec 2026，封面日期 18 / 12 / 2026。燃尽簿排十个工作日 07 至 18 Dec，周末不排期。
 
@@ -52,7 +52,7 @@
 ## 最终状态（2026-12-13）
 
 - 上电单次电平测试通过，干 False 湿 True。素材归档完成，两段对比视频加六张实拍图。
-- 远程仓库已建并推送 main，仓库主页截图 fig_repo_placeholder.png。
+- 远程仓库已建并推送 main，仓库主页截图 fig_repo.png。
 - 全英文接线图 build_wiring_figure.py 生成，三线 Pin1 3.3V/VCC、Pin6 GND/GND、Pin11 GPIO17/DO，AO 不接。
 - 封面字段已填：Name Huang Yufan，NUIST/SETU ID 20119455，Email 202583890010@nuist.edu.cn，GitHub URL，Demo Video URL，Project Period 07 Dec 2026 to 18 Dec 2026，日期 18 / 12 / 2026。
 - 演示视频已传 B 站，成片 图片视频素材\ProjectSem3_2025_Demo_final_sub.mp4，6 分 16 秒，1920x1080，h264 + aac，英文旁白配英文字幕。无字幕版 ProjectSem3_2025_Demo_final.mp4。
