@@ -1,6 +1,6 @@
 # 项目状态快照（内部记录，不提交给老师）
 
-最后更新 2026-12-13。
+最后更新 2026-12-14。
 
 ## 基本信息
 
@@ -89,8 +89,15 @@
 
 ## 三轮核查修订（2026-12-13）
 
-- 页码去重：移除转换脚本与报告生成器里的 Word PAGE 域，避免与 PyMuPDF 静态页码重叠；封面无编号，2 至 37 页各一个。
+- 页码去重：移除转换脚本与报告生成器里的 Word PAGE 域，避免与 PyMuPDF 静态页码重叠；封面无编号，2 至 39 页各一个。
 - 表 1.2 表头加 Actual Hours (retrospective estimate)，1.3 补 finalization 复核估算说明；actual 工时在 US-03/08 减 1、US-04/09 加 1，合计仍 42。
 - UCI 题录分开引用：数据集 Candanedo 2017 DOI 10.24432/C5VC8G，论文 Candanedo/Feldheim/Deramaix 2017 Energy and Buildings 140；作者 Deramaix 拼写已修正。
 - Quiz 2 按 Sommerville 五原则重映射：A People not process，B Incremental delivery，C Maintain simplicity，D Embrace change。
 - 1.1 措辞补回 two-week sprint，十个工作日 07 至 18 Dec。
+
+## 四轮核查修订（2026-12-14）
+
+- 报告最终 39 页，封面无页码，第 2 至 39 页各一个静态页码，目录页码与实际章节页逐条一致，正文 0 汉字。
+- Figure 2.1 重抓当前远程页并裁剪主面板，去掉顶部导航条与右侧贡献者栏，旧账号与 Contributors 计数不再可见。
+- Lab 四个练习与 Quiz 1 至 4 及 User Stories 逐题核验通过，双 ID 为 NUIST 202583890010 / SETU 20119455。
+- 当前 main 共 29 条提交，本地与 origin/main 一致，四份归集副本 SHA256 与 docs 源一致。
