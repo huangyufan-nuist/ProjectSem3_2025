@@ -32,6 +32,14 @@ def _new_paragraph_after(para: Paragraph) -> Paragraph:
     new_p = copy.deepcopy(para._p)
     for run in new_p.findall("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}r"):
         new_p.remove(run)
+    # Answers must not inherit the question's auto-numbering. Deep-copying a
+    # numbered question and leaving w:numPr in place makes Word continue the
+    # same list, so answers get numbers interleaved with the questions.
+    pPr = new_p.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pPr")
+    if pPr is not None:
+        numPr = pPr.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}numPr")
+        if numPr is not None:
+            pPr.remove(numPr)
     para._p.addnext(new_p)
     return Paragraph(new_p, para._parent)
 
