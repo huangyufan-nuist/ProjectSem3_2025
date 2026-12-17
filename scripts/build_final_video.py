@@ -1,19 +1,19 @@
 """Assemble the final demo video aligned to the recorded narration audio."""
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 from build_demo_video import (
-    FFMPEG, PAD, FIG, MAT, STILL, W, H, FPS, make_title_png,
+    FFMPEG, FFPROBE, PAD, FIG, MAT, STILL, W, H, FPS, make_title_png,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "docs" / "video_build"
 BUILD.mkdir(parents=True, exist_ok=True)
-AUDIO = Path(r"C:\Users\hyfgg\Desktop\学期大作业\音频素材")
+AUDIO = Path(os.environ.get("AUDIO_DIR") or (MAT / "audio"))
 OUT = MAT / "ProjectSem3_2025_Demo_final.mp4"
 
-FFPROBE = FFMPEG.parent / "ffprobe.exe"
 TITLE_HOLD = 3.5
 PAD_TAIL = 0.6
 

@@ -10,6 +10,7 @@ data/raw/pi_collected.csv
 
 # Video build intermediates
 docs/video_build/
+media/
 *.mp4
 
 # Working scratch files

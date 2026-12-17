@@ -2,6 +2,8 @@
 
 Missing screen recordings are left as English title cards to replace later.
 """
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -10,11 +12,21 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FIG = ROOT / "docs" / "figures"
-MAT = Path(r"C:\Users\hyfgg\Desktop\学期大作业\图片视频素材")
+MAT = Path(os.environ.get("MEDIA_DIR") or (ROOT / "media"))
+MAT.mkdir(parents=True, exist_ok=True)
 BUILD = ROOT / "docs" / "video_build"
 BUILD.mkdir(parents=True, exist_ok=True)
 
-FFMPEG = Path(r"C:\Users\hyfgg\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe")
+
+def _tool(name: str) -> Path:
+    found = shutil.which(name)
+    if not found:
+        raise SystemExit(f"{name} was not found on PATH")
+    return Path(found)
+
+
+FFMPEG = _tool("ffmpeg")
+FFPROBE = _tool("ffprobe")
 FONT = "C:/Windows/Fonts/arial.ttf"
 FONT_BOLD = "C:/Windows/Fonts/arialbd.ttf"
 
@@ -64,12 +76,12 @@ SEGMENTS = [
     {"kind": "title", "title": "7. Evaluation", "subtitle": "MAE, RMSE and R2 comparison", "dur": 4},
     {"kind": "image", "src": FIG / "fig_model_comparison.png", "dur": 8},
 
-    {"kind": "title", "title": "8. Challenges and Improvements", "subtitle": "Report section to be added", "dur": 4},
+    {"kind": "title", "title": "8. Challenges and Improvements", "subtitle": "Limitations and future work", "dur": 4},
 
     {"kind": "title", "title": "9. Repository and Commit History", "subtitle": "GitHub ProjectSem3_2025", "dur": 4},
     {"kind": "image", "src": FIG / "fig_repo.png", "dur": 6},
 
-    {"kind": "title", "title": "10. Closing", "subtitle": "Report cover to be added", "dur": 4},
+    {"kind": "title", "title": "10. Closing", "subtitle": "Final report cover and contents", "dur": 4},
 ]
 
 
