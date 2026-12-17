@@ -18,7 +18,7 @@ FIG = ROOT / "docs" / "figures"
 PROCESSED = ROOT / "data" / "processed"
 SRC = ROOT / "src"
 
-PLACEHOLDERS = {
+COVER_FIELDS = {
     "Name:": " Huang Yufan",
     "NUIST": " 202583890010",
     "SETU ID:": " 20119455",
@@ -79,7 +79,7 @@ def fill_cover(doc: Document) -> None:
             date_run.font.name = "Arial"
             date_run.font.size = Pt(13)
         else:
-            for key, value in PLACEHOLDERS.items():
+            for key, value in COVER_FIELDS.items():
                 if text.startswith(key):
                     run = para.add_run(value)
                     run.font.name = "Arial"
@@ -99,14 +99,14 @@ def add_toc(doc: Document) -> None:
     instr.text = 'TOC \\o "1-2" \\h \\z \\u'
     fld_sep = OxmlElement("w:fldChar")
     fld_sep.set(qn("w:fldCharType"), "separate")
-    placeholder = OxmlElement("w:t")
-    placeholder.text = "Update this table of contents in Word."
+    field_text = OxmlElement("w:t")
+    field_text.text = "Contents"
     fld_end = OxmlElement("w:fldChar")
     fld_end.set(qn("w:fldCharType"), "end")
     run._r.append(fld_begin)
     run._r.append(instr)
     run._r.append(fld_sep)
-    run._r.append(placeholder)
+    run._r.append(field_text)
     run._r.append(fld_end)
 
 
