@@ -41,7 +41,7 @@ SEGMENTS = [
             {"kind": "title", "title": "3. Hardware and Wiring", "subtitle": "FC-28 sensor on Raspberry Pi 5"},
             {"kind": "image", "src": MAT / "微信图片_20261213132513_40_14.jpg"},
             {"kind": "image", "src": MAT / "微信图片_20261213150825_44_14.jpg"},
-            {"kind": "image", "src": FIG / "fig_wiring_placeholder.png"},
+            {"kind": "image", "src": FIG / "fig_wiring_diagram.png"},
             {"kind": "image", "src": MAT / "微信图片_20261213144204_41_14.jpg"},
             {"kind": "video", "src": MAT / "干燥状态.mp4"},
             {"kind": "image", "src": MAT / "微信图片_20261213150047_42_14.jpg"},

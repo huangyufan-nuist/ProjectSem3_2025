@@ -334,7 +334,7 @@ def main() -> None:
     ]
     add_table(doc, ["Component Pin", "Raspberry Pi Pin", "Purpose"], wiring_rows)
     body(doc, "Figure 3.2 shows the wiring between the sensor and the Raspberry Pi GPIO header.")
-    add_figure(doc, "fig_wiring_placeholder.png", "Figure 3.2 Sensor to Raspberry Pi wiring diagram")
+    add_figure(doc, "fig_wiring_diagram.png", "Figure 3.2 Sensor to Raspberry Pi wiring diagram")
     add_figure(doc, "fig_wiring_photo.jpg", "Figure 3.3 Board, sensor module and probe connected for the demo")
     add_figure(doc, "fig_terminal_test.jpg", "Figure 3.4 Terminal reading False when dry and True when the probe is moist")
     add_figure(doc, "fig_dry_state.jpg", "Figure 3.5 Probe in the potted plant before watering, dry level")

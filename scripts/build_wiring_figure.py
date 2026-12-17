@@ -47,6 +47,6 @@ ax.text(0.5, 0.08,
         "AO left unconnected (no ADC module). Probe electrodes inserted into potted plant soil.",
         ha="center", va="center", fontsize=10, color="#555555")
 
-out = FIGURES / "fig_wiring_placeholder.png"
+out = FIGURES / "fig_wiring_diagram.png"
 fig.savefig(out, bbox_inches="tight", facecolor="white")
 print(f"saved {out}")

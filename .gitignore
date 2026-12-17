@@ -12,8 +12,6 @@ data/raw/pi_collected.csv
 docs/video_build/
 *.mp4
 
-# Internal Chinese reference figures, not part of the English report
-docs/figures/desk_labeled.jpg
-docs/figures/pin_diagram.png
-docs/figures/wiring_guide.png
-docs/figures/pinout_marked.jpg
+# Working scratch files
+scratch/
+*.tmp
